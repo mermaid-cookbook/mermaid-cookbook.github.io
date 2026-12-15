@@ -1,0 +1,149 @@
+# x-cmd/mermaid — Mermaid editor, example library and draw comparison
+
+A mermaid editor at x-cmd.com/mermaid, plus a library of 72 working examples
+across all 37 diagram types mermaid v12 has, plus 12 deep cases
+where x-cmd/draw goes further than mermaid.
+
+Two ways to get a diagram, and they are partners, not rivals:
+
+- **mermaid code block** — the general DSL. Type it into Markdown. Best when the diagram is
+  not complex and the carrier is Markdown with a mermaid plugin.
+- **x-cmd/draw** — a renderer whose data lives in the URL, so an agent can read it, rewrite it,
+  annotate it, and export it as SVG or PNG. Best for dense scenarios, annotations, and anything
+  an agent has to touch.
+
+## What you can get
+
+| What | Where |
+|---|---|
+| Live editor, source in the URL | `GET /mermaid/editor?code=<urlencoded source>` |
+| Editor preloaded with an example | `GET /mermaid/editor?e=<example id>` |
+| The whole example library as JSON | `GET /mermaid/examples.json` |
+| Examples by diagram type | `GET /mermaid/gallery/<diagram id>` |
+| Examples by scenario | `GET /mermaid/gallery/scene/<scene id>` |
+| Deep cases: mermaid vs draw | `GET /mermaid/gallery/contrast` |
+| Gap list: what draw cannot do yet | `GET /mermaid/gaps` |
+| Same source rendered by draw | `GET https://x-cmd.com/draw/mermaid?m=<urlencoded source>` |
+| This file | `GET /mermaid/llms.txt` |
+
+## Editing a diagram
+
+```
+# 1. write the source
+curl -sG --data-urlencode "code=flowchart TD
+  A[Start] --> B{OK?}
+  B -->|yes| C[Ship]
+  B -->|no| D[Fix]" \
+  https://x-cmd.com/mermaid/editor
+
+# 2. render the same source through draw
+curl -sG --data-urlencode "m=flowchart TD
+  A[Start] --> B{OK?}
+  B -->|yes| C[Ship]
+  B -->|no| D[Fix]" \
+  https://x-cmd.com/draw/mermaid
+```
+
+The editor URL keeps the source in `?code=` as plain text — readable and writable by an agent,
+no decompression needed. Mermaid-live `#pako:` links are accepted as input.
+
+## Diagram types
+
+Every type mermaid v12.4.1 registers, with the keyword you type:
+
+flowchart-v2 (graph | flowchart)
+flowchart-elk (flowchart-elk)
+sequence (sequenceDiagram)
+stateDiagram (stateDiagram | stateDiagram-v2)
+c4 (C4Context | C4Container | C4Component | C4Dynamic | C4Deployment)
+architecture (architecture | architecture-beta)
+block (block | block-beta)
+packet (packet | packet-beta)
+usecase (usecase | usecase-beta)
+swimlane (swimlane | swimlane-beta)
+agentflow (agentflow | agentflow-beta)
+eventmodeling (eventmodeling | eventmodeling-beta)
+kanban (kanban)
+gantt (gantt)
+timeline (timeline)
+journey (journey)
+pie (pie)
+xychart (xychart | xychart-beta)
+radar (radar-beta)
+quadrantChart (quadrantChart)
+treemap (treemap | treemap-beta)
+venn (venn-beta)
+ishikawa (ishikawa | ishikawa-beta)
+er (erDiagram)
+classDiagram (classDiagram)
+requirement (requirementDiagram)
+sankey (sankey | sankey-beta)
+gitGraph (gitGraph)
+info (info)
+treeView (treeView-beta)
+railroad (railroad-beta)
+railroadEbnf (railroad-ebnf-beta)
+railroadAbnf (railroad-abnf-beta)
+railroadPeg (railroad-peg-beta)
+mindmap (mindmap)
+wardley (wardley | wardley-beta)
+cynefin (cynefin | cynefin-beta)
+
+## How draw handles each type
+
+- **Same source** (20) — feed it to `/draw/mermaid?m=` unchanged:
+flowchart-v2, sequence, stateDiagram, c4, block, packet, kanban, gantt, timeline, journey, pie, xychart, radar, quadrantChart, er, classDiagram, requirement, sankey, gitGraph, mindmap
+- **Different parameter syntax** (6) — draw has a native endpoint for the
+  same need, but its own `n=/e=/b=` parameters:
+architecture, usecase, swimlane, agentflow, eventmodeling, treeView
+- **Not in draw yet** (11) — a real gap:
+flowchart-elk, treemap, venn, ishikawa, info, railroad, railroadEbnf, railroadAbnf, railroadPeg, wardley, cynefin
+
+## Scenarios
+
+"What am I trying to explain?" → which diagram type:
+
+api-request-flow — Show what happens between the client and the data, in order, with the actors named.
+auth-and-login — The login flow, the token lifecycle, and what happens on a bad credential.
+order-lifecycle — Every state an order can be in and what moves it — for support and for code.
+database-schema — Tables, keys and the relationships between them, next to the migration.
+system-architecture — What the system is made of, at the level your reader can hold in their head.
+ci-cd — What the pipeline does, where it can fail, and when it ships.
+incident-and-oncall — What happened, in order, and who did what — the shape of a postmortem.
+root-cause — One effect, many candidate causes, grouped by kind.
+roadmap-and-planning — What is planned, in what order, with the dependencies and the deadline.
+process-and-approvals — One process, split by who owns each step, with the handoffs visible.
+funnel-and-conversion — How many people entered, and where they stopped.
+user-experience — How the experience felt at each step, not just what happened.
+metrics-and-trends — A number over time, and how it compares to a plan or to another series.
+breakdown-and-share — How one whole splits into parts — when there are only a few parts.
+prioritisation — Things on two axes, and which quadrant to act on.
+profiles-and-scoring — One shape over several axes — strengths and gaps at a glance.
+protocol-and-formats — The exact layout of a message, field by field.
+grammar-and-syntax — A grammar as a picture, so nobody has to read the spec.
+requirements-traceability — Which requirement a test covers, and which risk a requirement addresses.
+product-scope — Who the users are and what they are trying to do.
+code-and-structure — How the code or the types are organised.
+distributed-systems — What happens across services, including the failure modes.
+data-pipelines — Where the data comes from, what happens to it, and what to do when it is bad.
+git-and-versioning — How the branches move, and when they merge.
+boards-and-workflow — Work items and where they sit.
+strategy-and-decisions — Where things sit in a landscape, and which context you are in.
+ai-and-agents — How an agent works, which tools it calls, and what it decides.
+systems-and-hardware — The parts, in the order a signal or a request moves through them.
+
+## Rules worth knowing
+
+- draw matches the **keyword**, not the diagram id: it expects `sankey-beta`, `xychart-beta`,
+  `radar-beta`, `block-beta`, `packet-beta`. Mermaid accepts both spellings.
+- `end` and `call` are reserved words in flowcharts and cannot be node ids.
+- Since mermaid 12.0.0, ELK is the default layout engine for flowcharts, state, class, ER and
+  requirement diagrams.
+- GitHub ignores `%%{init:…}%%`, strips `click` handlers, and needs a lowercase `mermaid`
+  fence.
+- draw drops what it cannot draw faithfully (mermaid `Note`, `activate`, `autonumber` in
+  sequence diagrams) rather than draw it wrong.
+
+## Licence
+
+Apache-2.0. Mermaid itself is MIT.

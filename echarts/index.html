@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mermaid, enhanced with ECharts | The Mermaid Cookbook</title>
+  <meta name="description" content="Mermaid covers 37 diagram types. ECharts covers the quantitative angles it has no type for — and draw renders both, so one URL form covers the whole range.">
+  <link rel="canonical" href="https://mermaid-cookbook.github.io/echarts">
+  <link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/echarts">
+  <link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/echarts">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mermaid, enhanced with ECharts | The Mermaid Cookbook">
+  <meta property="og:description" content="Mermaid covers 37 diagram types. ECharts covers the quantitative angles it has no type for — and draw renders both, so one URL form covers the whole range.">
+  <meta property="og:url" content="https://mermaid-cookbook.github.io/echarts">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <style>/* 站点的共用外壳:配色、栅格、导航、按钮、卡片。
+   页面的事说各的,这里只管"长什么样"。 */
+:root {
+  color-scheme: dark;
+  --bg: #080808;
+  --panel: #0d0d0d;
+  --panel-2: #121212;
+  --code: #101010;
+  --ink: #ededed;
+  --muted: #b0b0b0;
+  --faint: #8a8a8a;
+  --line: #262626;
+  --line-hi: #3d3d3d;
+  --accent: #58a6ff;
+  --accent-ink: #06121f;
+  --accent-soft: rgba(88, 166, 255, .12);
+  --draw: #f0a04b;
+  --draw-soft: rgba(240, 160, 75, .12);
+  --radius: 12px;
+  --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+}
+
+html[data-theme='light'] {
+  color-scheme: light;
+  --bg: #fbfbfb;
+  --panel: #ffffff;
+  --panel-2: #f4f4f5;
+  --code: #f6f6f7;
+  --ink: #16181c;
+  --muted: #55585e;
+  --faint: #7c8087;
+  --line: #e4e4e7;
+  --line-hi: #c9c9cf;
+  --accent: #0b62d6;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(11, 98, 214, .10);
+  --draw: #b96a12;
+  --draw-soft: rgba(185, 106, 18, .12);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.65 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+b, strong { font-weight: 600; }
+a { color: inherit; text-underline-offset: 4px; }
+a:hover { text-decoration: underline; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+code, pre, .mono { font-family: var(--mono); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+.wrap-narrow { width: 100%; max-width: 880px; margin: 0 auto; padding: 0 32px; }
+
+/* ---------- 顶栏 ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 40;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+header.nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 60px; }
+.nav-left { display: flex; align-items: center; gap: 22px; min-width: 0; }
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 600; white-space: nowrap; }
+.brand .slash { color: var(--faint); font-weight: 400; }
+.brand .product { color: var(--muted); text-decoration: none; }
+.brand .product:hover { color: var(--ink); }
+.nav-links { display: flex; align-items: center; gap: 18px; font-size: 14px; }
+.nav-links a { color: var(--muted); text-decoration: none; }
+.nav-links a:hover { color: var(--ink); }
+.nav-links a[aria-current='page'] { color: var(--ink); }
+.nav-actions { display: flex; align-items: center; gap: 10px; }
+.lang-toggle, .theme-toggle {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; color: var(--muted);
+  background: none; border: 1px solid var(--line); border-radius: 999px;
+  padding: 5px 11px;
+}
+.lang-toggle:hover, .theme-toggle:hover { color: var(--ink); border-color: var(--line-hi); }
+@media (max-width: 860px) {
+  .nav-links { display: none; }
+  .wrap { padding: 0 20px; }
+}
+
+/* ---------- 按钮 ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 14px; text-decoration: none;
+  border-radius: 999px; padding: 8px 16px;
+  border: 1px solid var(--line-hi); color: var(--ink);
+  background: none;
+}
+.btn:hover { text-decoration: none; border-color: var(--muted); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn.ghost { border-color: transparent; color: var(--muted); }
+.btn.ghost:hover { color: var(--ink); background: var(--panel-2); }
+.btn.small { font-size: 13px; padding: 5px 12px; }
+
+/* ---------- 卡片与栅格 ---------- */
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+}
+.grid { display: grid; gap: 16px; }
+.grid.g2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.grid.g3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.grid.g4 { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+
+.muted { color: var(--muted); }
+.faint { color: var(--faint); }
+.small { font-size: 13px; }
+.tiny { font-size: 12px; }
+.sec { font-size: 22px; font-weight: 600; margin: 0 0 6px; letter-spacing: -.01em; }
+.sec-sub { color: var(--muted); margin: 0 0 18px; max-width: 62ch; }
+.block { margin: 52px 0; }
+.section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+
+.tag {
+  display: inline-block; font-size: 11.5px; line-height: 1.5;
+  color: var(--muted); border: 1px solid var(--line); border-radius: 999px;
+  padding: 1px 9px; text-decoration: none;
+}
+.tag:hover { color: var(--ink); border-color: var(--line-hi); text-decoration: none; }
+.tag.on { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+.tag.draw { color: var(--draw); border-color: var(--draw); background: var(--draw-soft); }
+
+/* ---------- 代码块 ---------- */
+pre.code {
+  margin: 0; padding: 12px 14px;
+  background: var(--code); border: 1px solid var(--line); border-radius: 10px;
+  font-size: 12.5px; line-height: 1.6; overflow: auto;
+  color: var(--ink);
+  white-space: pre; tab-size: 2;
+}
+
+/* ---------- 页脚 ---------- */
+.site-footer { border-top: 1px solid var(--line); margin-top: 64px; padding: 24px 0 40px; }
+.site-footer .inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.site-footer nav { display: flex; gap: 16px; font-size: 13px; color: var(--muted); }
+.site-footer a { color: var(--muted); text-decoration: none; }
+.site-footer a:hover { color: var(--ink); }
+
+/* ---------- 提示条 ---------- */
+.note {
+  display: flex; gap: 10px; align-items: flex-start;
+  border: 1px solid var(--line); border-left: 3px solid var(--accent);
+  border-radius: 8px; padding: 10px 14px; background: var(--panel);
+  font-size: 13.5px; color: var(--muted);
+}
+.note.draw { border-left-color: var(--draw); }
+.note b { color: var(--ink); }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; font-weight: 600; letter-spacing: .02em;
+  padding: 1px 8px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent);
+}
+.badge.draw { background: var(--draw-soft); color: var(--draw); }
+.badge.none { background: var(--panel-2); color: var(--faint); }
+
+hr.rule { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
+
+
+.lead{font-size:16px;color:var(--muted);max-width:64ch;margin:0 0 20px}
+.note{border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:12px 16px;background:var(--panel);font-size:13.5px;color:var(--muted);margin-bottom:26px}
+.note b{color:var(--ink);margin-right:6px}
+.view{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-bottom:18px}
+.view-head h3{font-size:17px;margin:0 0 6px}
+.view-req{font-size:13.5px;color:var(--muted);margin:0 0 16px}
+.view-angles{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.view-angle{display:flex;flex-direction:column;gap:8px;min-width:0}
+.view-angle-head{display:flex;align-items:baseline;gap:8px}
+.view-engine{font-size:10.5px;font-family:var(--mono);color:var(--faint);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+.view-engine.draw{color:var(--draw);border-color:var(--draw)}
+.view-engine.echarts{color:var(--accent);border-color:var(--accent)}
+.view-angle-name{font-size:13.5px;font-weight:600}
+.view-fig{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--panel-2);min-height:90px;display:flex;align-items:center;justify-content:center;overflow:auto}
+.view-fig img{max-width:100%;height:auto}
+.view-why{font-size:12.5px;color:var(--muted);margin:0}
+.view-link{margin:0}
+.ssr-case{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-bottom:18px}
+.ssr-case h3{font-size:12px;font-weight:600;color:var(--faint);margin:0 0 8px;letter-spacing:.04em;text-transform:uppercase}
+.ssr-case h3:not(:first-child){margin-top:16px}
+.ssr-url{color:var(--accent);word-break:break-all;white-space:pre-wrap}
+.ssr-note{font-size:13.5px;color:var(--muted);margin:0 0 12px}
+.ssr-fig{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--panel-2);overflow:auto}
+.ssr-fig img{max-width:100%;height:auto}
+.ssr-embed{font-size:12.5px;color:var(--faint);margin:12px 0 0;word-break:break-all}
+.ssr-embed code{font-family:var(--mono);font-size:11.5px}
+.foot-note{font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;margin-top:32px}
+</style>
+  <script>
+(function () {
+  var THEME_KEY = 'x_theme';
+  function readCookie(name) {
+    var hit = document.cookie.split(';').map(function (p) { return p.trim(); })
+      .find(function (p) { return p.indexOf(name + '=') === 0; });
+    return hit ? decodeURIComponent(hit.slice(name.length + 1)) : '';
+  }
+  function writeCookie(name, value) {
+    document.cookie = name + '=' + encodeURIComponent(value) + ';path=/;max-age=31536000;samesite=lax';
+  }
+  var theme = readCookie(THEME_KEY);
+  if (!theme) theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', theme);
+
+  function paintTheme() {
+    var btn = document.getElementById('theme-toggle');
+    if (!btn) return;
+    var dark = document.documentElement.getAttribute('data-theme') !== 'light';
+    btn.innerHTML = dark
+      ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg>'
+      : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+  }
+  paintTheme();
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!(t instanceof Element)) return;
+    if (t.closest('#theme-toggle')) {
+      var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', next);
+      writeCookie(THEME_KEY, next);
+      paintTheme();
+      document.dispatchEvent(new CustomEvent('x-theme', { detail: { theme: next } }));
+    }
+  });
+})();
+</script>
+</head>
+<body>
+  <div class="site-header">
+<header class="nav wrap">
+<div class="nav-left">
+  <div class="brand">
+    <a href="https://www.x-cmd.com" data-xcmd-home>X-CMD</a>
+    <span class="slash" aria-hidden="true">/</span>
+    <a class="product" href="/">Mermaid Cookbook</a>
+  </div>
+  <nav class="nav-links" aria-label="Navigation">
+    <a href="/gallery">Gallery</a>
+    <a href="/views">Views</a>
+    <a href="/gallery/contrast">Deep cases</a>
+    <a href="/docs" aria-current="page">Docs</a>
+    <a href="/editor">Editor</a>
+  </nav>
+</div>
+<div class="nav-actions">
+  <a class="btn small" href="https://www.x-cmd.com/draw/">Draw</a>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle theme"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg></button>
+  <a class="lang-toggle" id="lang-toggle" href="/zh/echarts" hreflang="zh-CN" aria-label="Switch language"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M22 22l-5-10-5 10M14 18h6"/></svg><span>中文</span></a>
+</div>
+</header>
+</div>
+  <main class="wrap docs-page">
+    <h1 class="sec">Mermaid, enhanced with ECharts</h1>
+    
+<p class="lead">Mermaid covers 37 diagram types. ECharts covers the quantitative angles it has no type for — and draw renders both, so one URL form covers the whole range.</p>
+<div class="note">
+  <b>How it works</b>
+  x-cmd.com/draw/echarts?d=&lt;option json&gt; renders an ECharts option server-side. The option is plain JSON, so an agent can write it, and the result is an SVG URL you can embed anywhere.
+</div>
+<section class="ssr-case">
+  <h3>The option</h3>
+  <pre class="code">{
+  &quot;title&quot;: {
+    &quot;text&quot;: &quot;p99 latency by stage&quot;
+  },
+  &quot;tooltip&quot;: {},
+  &quot;legend&quot;: {
+    &quot;data&quot;: [
+      &quot;Network&quot;,
+      &quot;App&quot;,
+      &quot;Database&quot;
+    ]
+  },
+  &quot;xAxis&quot;: {
+    &quot;type&quot;: &quot;category&quot;,
+    &quot;data&quot;: [
+      &quot;W1&quot;,
+      &quot;W2&quot;,
+      &quot;W3&quot;,
+      &quot;W4&quot;,
+      &quot;W5&quot;
+    ]
+  },
+  &quot;yAxis&quot;: {
+    &quot;type&quot;: &quot;value&quot;,
+    &quot;name&quot;: &quot;ms&quot;
+  },
+  &quot;series&quot;: [
+    {
+      &quot;name&quot;: &quot;Network&quot;,
+      &quot;type&quot;: &quot;line&quot;,
+      &quot;data&quot;: [
+        22,
+        20,
+        19,
+        21,
+        18
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;App&quot;,
+      &quot;type&quot;: &quot;line&quot;,
+      &quot;data&quot;: [
+        38,
+        40,
+        41,
+        43,
+        42
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;Database&quot;,
+      &quot;type&quot;: &quot;line&quot;,
+      &quot;data&quot;: [
+        96,
+        104,
+        118,
+        131,
+        138
+      ]
+    }
+  ]
+}</pre>
+  <h3>The image</h3>
+  <p class="ssr-note">Mermaid has no line chart with a legend and a value axis. It has xychart, which is close, but it is not this.</p>
+  <div class="ssr-fig"><img alt="ECharts 渲染的结果" src="https://x-cmd.com/draw/echarts?d=%7B%22title%22%3A%7B%22text%22%3A%22p99%20latency%20by%20stage%22%7D%2C%22tooltip%22%3A%7B%7D%2C%22legend%22%3A%7B%22data%22%3A%5B%22Network%22%2C%22App%22%2C%22Database%22%5D%7D%2C%22xAxis%22%3A%7B%22type%22%3A%22category%22%2C%22data%22%3A%5B%22W1%22%2C%22W2%22%2C%22W3%22%2C%22W4%22%2C%22W5%22%5D%7D%2C%22yAxis%22%3A%7B%22type%22%3A%22value%22%2C%22name%22%3A%22ms%22%7D%2C%22series%22%3A%5B%7B%22name%22%3A%22Network%22%2C%22type%22%3A%22line%22%2C%22data%22%3A%5B22%2C20%2C19%2C21%2C18%5D%7D%2C%7B%22name%22%3A%22App%22%2C%22type%22%3A%22line%22%2C%22data%22%3A%5B38%2C40%2C41%2C43%2C42%5D%7D%2C%7B%22name%22%3A%22Database%22%2C%22type%22%3A%22line%22%2C%22data%22%3A%5B96%2C104%2C118%2C131%2C138%5D%7D%5D%7D" loading="lazy"></div>
+</section><section class="ssr-case">
+  <h3>The option</h3>
+  <pre class="code">{
+  &quot;title&quot;: {
+    &quot;text&quot;: &quot;Where the errors come from&quot;
+  },
+  &quot;tooltip&quot;: {},
+  &quot;xAxis&quot;: {
+    &quot;type&quot;: &quot;category&quot;,
+    &quot;data&quot;: [
+      &quot;4xx&quot;,
+      &quot;5xx&quot;,
+      &quot;timeout&quot;,
+      &quot;DNS&quot;
+    ]
+  },
+  &quot;yAxis&quot;: {
+    &quot;type&quot;: &quot;value&quot;
+  },
+  &quot;series&quot;: [
+    {
+      &quot;type&quot;: &quot;bar&quot;,
+      &quot;data&quot;: [
+        820,
+        140,
+        62,
+        8
+      ]
+    }
+  ]
+}</pre>
+  <h3>The image</h3>
+  <p class="ssr-note">And no stacked bars, no waterfall, no gauge, no heatmap, no map.</p>
+  <div class="ssr-fig"><img alt="ECharts 渲染的结果" src="https://x-cmd.com/draw/echarts?d=%7B%22title%22%3A%7B%22text%22%3A%22Where%20the%20errors%20come%20from%22%7D%2C%22tooltip%22%3A%7B%7D%2C%22xAxis%22%3A%7B%22type%22%3A%22category%22%2C%22data%22%3A%5B%224xx%22%2C%225xx%22%2C%22timeout%22%2C%22DNS%22%5D%7D%2C%22yAxis%22%3A%7B%22type%22%3A%22value%22%7D%2C%22series%22%3A%5B%7B%22type%22%3A%22bar%22%2C%22data%22%3A%5B820%2C140%2C62%2C8%5D%7D%5D%7D" loading="lazy"></div>
+</section>
+<p class="foot-note">Best used together, not instead: the mermaid diagram says how it works, the ECharts picture says how much.</p>
+    <p class="editor-foot">一个需求可以有多个角度 —— 这就是 /views 那一页在做的事。</p>
+  </main>
+  <div class="wrap"><footer class="site-footer"><div class="inner">
+<div class="brand"><a href="https://www.x-cmd.com">X-CMD</a><span class="slash">/</span><span class="product">Mermaid Cookbook</span></div>
+<nav aria-label="Links">
+  <a href="https://github.com/mermaid-cookbook/mermaid-cookbook" target="_blank" rel="noopener">GitHub</a>
+  <a href="/llms.txt">llms.txt</a>
+  <a href="https://www.x-cmd.com/draw/">Draw</a>
+</nav>
+</div></footer></div>
+  <script src="/js/gallery.js" defer></script>
+</body>
+</html>

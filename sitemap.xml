@@ -1,0 +1,891 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://mermaid-cookbook.github.io/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/editor</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/editor"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/editor"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/editor</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/editor"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/editor"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/contrast</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/contrast"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/contrast"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/contrast</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/contrast"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/contrast"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gaps</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gaps"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gaps"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gaps</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gaps"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gaps"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/docs</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/docs"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/docs"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/docs</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/docs"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/docs"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/views</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/views"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/views"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/views</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/views"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/views"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/ssr</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/ssr"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/ssr"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/ssr</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/ssr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/ssr"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/echarts</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/echarts"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/echarts"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/echarts</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/echarts"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/echarts"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/flowchart-v2</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/flowchart-v2"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/flowchart-v2"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/flowchart-v2</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/flowchart-v2"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/flowchart-v2"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/flowchart-elk</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/flowchart-elk"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/flowchart-elk"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/flowchart-elk</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/flowchart-elk"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/flowchart-elk"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/sequence</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/sequence"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/sequence"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/sequence</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/sequence"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/sequence"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/stateDiagram</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/stateDiagram"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/stateDiagram"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/stateDiagram</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/stateDiagram"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/stateDiagram"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/c4</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/c4"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/c4"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/c4</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/c4"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/c4"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/architecture</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/architecture"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/architecture"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/architecture</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/architecture"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/architecture"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/block</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/block"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/block"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/block</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/block"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/block"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/packet</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/packet"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/packet"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/packet</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/packet"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/packet"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/usecase</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/usecase"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/usecase"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/usecase</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/usecase"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/usecase"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/swimlane</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/swimlane"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/swimlane"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/swimlane</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/swimlane"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/swimlane"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/agentflow</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/agentflow"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/agentflow"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/agentflow</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/agentflow"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/agentflow"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/eventmodeling</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/eventmodeling"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/eventmodeling"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/eventmodeling</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/eventmodeling"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/eventmodeling"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/kanban</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/kanban"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/kanban"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/kanban</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/kanban"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/kanban"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/gantt</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/gantt"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/gantt"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/gantt</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/gantt"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/gantt"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/timeline</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/timeline"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/timeline"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/timeline</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/timeline"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/timeline"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/journey</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/journey"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/journey"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/journey</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/journey"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/journey"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/pie</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/pie"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/pie"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/pie</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/pie"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/pie"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/xychart</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/xychart"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/xychart"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/xychart</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/xychart"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/xychart"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/radar</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/radar"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/radar"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/radar</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/radar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/radar"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/quadrantChart</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/quadrantChart"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/quadrantChart"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/quadrantChart</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/quadrantChart"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/quadrantChart"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/treemap</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/treemap"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/treemap"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/treemap</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/treemap"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/treemap"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/venn</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/venn"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/venn"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/venn</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/venn"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/venn"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/ishikawa</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/ishikawa"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/ishikawa"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/ishikawa</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/ishikawa"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/ishikawa"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/er</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/er"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/er"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/er</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/er"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/er"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/classDiagram</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/classDiagram"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/classDiagram"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/classDiagram</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/classDiagram"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/classDiagram"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/requirement</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/requirement"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/requirement"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/requirement</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/requirement"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/requirement"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/sankey</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/sankey"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/sankey"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/sankey</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/sankey"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/sankey"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/gitGraph</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/gitGraph"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/gitGraph"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/gitGraph</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/gitGraph"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/gitGraph"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/info</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/info"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/info"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/info</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/info"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/info"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/treeView</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/treeView"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/treeView"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/treeView</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/treeView"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/treeView"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/railroad</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/railroad"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/railroad"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/railroad</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/railroad"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/railroad"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/railroadEbnf</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/railroadEbnf"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/railroadEbnf"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/railroadEbnf</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/railroadEbnf"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/railroadEbnf"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/railroadAbnf</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/railroadAbnf"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/railroadAbnf"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/railroadAbnf</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/railroadAbnf"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/railroadAbnf"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/railroadPeg</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/railroadPeg"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/railroadPeg"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/railroadPeg</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/railroadPeg"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/railroadPeg"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/mindmap</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/mindmap"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/mindmap"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/mindmap</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/mindmap"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/mindmap"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/wardley</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/wardley"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/wardley"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/wardley</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/wardley"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/wardley"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/cynefin</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/cynefin"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/cynefin"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/cynefin</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/cynefin"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/cynefin"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/scene/api-request-flow</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/api-request-flow"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/api-request-flow"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/scene/api-request-flow</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/api-request-flow"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/api-request-flow"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/scene/auth-and-login</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/auth-and-login"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/auth-and-login"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/scene/auth-and-login</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/auth-and-login"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/auth-and-login"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/scene/order-lifecycle</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/order-lifecycle"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/order-lifecycle"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/scene/order-lifecycle</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/order-lifecycle"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/order-lifecycle"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/scene/database-schema</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/database-schema"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/database-schema"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/scene/database-schema</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/database-schema"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/database-schema"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/scene/system-architecture</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/system-architecture"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/system-architecture"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/scene/system-architecture</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/system-architecture"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/system-architecture"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/scene/ci-cd</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/ci-cd"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/ci-cd"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/scene/ci-cd</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/ci-cd"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/ci-cd"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/scene/incident-and-oncall</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/incident-and-oncall"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/incident-and-oncall"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/scene/incident-and-oncall</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/incident-and-oncall"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/incident-and-oncall"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/scene/root-cause</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/root-cause"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/root-cause"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/scene/root-cause</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/root-cause"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/root-cause"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/scene/roadmap-and-planning</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/roadmap-and-planning"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/roadmap-and-planning"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/scene/roadmap-and-planning</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/roadmap-and-planning"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/roadmap-and-planning"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/scene/process-and-approvals</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/process-and-approvals"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/process-and-approvals"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/scene/process-and-approvals</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/process-and-approvals"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/process-and-approvals"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/scene/funnel-and-conversion</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/funnel-and-conversion"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/funnel-and-conversion"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/scene/funnel-and-conversion</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/funnel-and-conversion"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/funnel-and-conversion"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/scene/user-experience</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/user-experience"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/user-experience"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/scene/user-experience</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/user-experience"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/user-experience"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/scene/metrics-and-trends</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/metrics-and-trends"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/metrics-and-trends"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/scene/metrics-and-trends</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/metrics-and-trends"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/metrics-and-trends"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/scene/breakdown-and-share</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/breakdown-and-share"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/breakdown-and-share"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/scene/breakdown-and-share</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/breakdown-and-share"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/breakdown-and-share"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/scene/prioritisation</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/prioritisation"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/prioritisation"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/scene/prioritisation</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/prioritisation"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/prioritisation"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/scene/profiles-and-scoring</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/profiles-and-scoring"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/profiles-and-scoring"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/scene/profiles-and-scoring</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/profiles-and-scoring"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/profiles-and-scoring"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/scene/protocol-and-formats</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/protocol-and-formats"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/protocol-and-formats"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/scene/protocol-and-formats</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/protocol-and-formats"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/protocol-and-formats"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/scene/grammar-and-syntax</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/grammar-and-syntax"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/grammar-and-syntax"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/scene/grammar-and-syntax</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/grammar-and-syntax"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/grammar-and-syntax"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/scene/requirements-traceability</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/requirements-traceability"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/requirements-traceability"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/scene/requirements-traceability</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/requirements-traceability"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/requirements-traceability"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/scene/product-scope</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/product-scope"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/product-scope"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/scene/product-scope</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/product-scope"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/product-scope"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/scene/code-and-structure</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/code-and-structure"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/code-and-structure"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/scene/code-and-structure</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/code-and-structure"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/code-and-structure"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/scene/distributed-systems</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/distributed-systems"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/distributed-systems"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/scene/distributed-systems</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/distributed-systems"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/distributed-systems"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/scene/data-pipelines</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/data-pipelines"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/data-pipelines"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/scene/data-pipelines</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/data-pipelines"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/data-pipelines"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/scene/git-and-versioning</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/git-and-versioning"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/git-and-versioning"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/scene/git-and-versioning</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/git-and-versioning"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/git-and-versioning"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/scene/boards-and-workflow</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/boards-and-workflow"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/boards-and-workflow"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/scene/boards-and-workflow</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/boards-and-workflow"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/boards-and-workflow"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/scene/strategy-and-decisions</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/strategy-and-decisions"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/strategy-and-decisions"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/scene/strategy-and-decisions</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/strategy-and-decisions"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/strategy-and-decisions"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/scene/ai-and-agents</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/ai-and-agents"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/ai-and-agents"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/scene/ai-and-agents</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/ai-and-agents"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/ai-and-agents"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/gallery/scene/systems-and-hardware</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/systems-and-hardware"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/systems-and-hardware"/>
+  </url>
+  <url>
+    <loc>https://mermaid-cookbook.github.io/zh/gallery/scene/systems-and-hardware</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/systems-and-hardware"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/scene/systems-and-hardware"/>
+  </url>
+</urlset>
