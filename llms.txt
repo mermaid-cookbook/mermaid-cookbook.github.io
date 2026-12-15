@@ -1,6 +1,6 @@
 # x-cmd/mermaid — Mermaid editor, example library and draw comparison
 
-A mermaid editor at x-cmd.com/mermaid, plus a library of 72 working examples
+A mermaid editor at x-cmd.com/mermaid, plus a library of 115 working examples
 across all 37 diagram types mermaid v12 has, plus 12 deep cases
 where x-cmd/draw goes further than mermaid.
 

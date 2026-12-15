@@ -243,10 +243,21 @@ hr.rule { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
   }
   paintTheme();
 
+  // 侧栏的开合状态存在 cookie 里 —— 这段脚本在 <head> 里,body 那时还不存在,得等
+  var SIDE_KEY = 'x_side';
+  var sideOff = readCookie(SIDE_KEY) === 'off';
+  function paintSide() { document.body.classList.toggle('side-off', sideOff); }
+  if (document.body) paintSide();
+  else document.addEventListener('DOMContentLoaded', paintSide);
+
   document.addEventListener('click', function (e) {
     var t = e.target;
     if (!(t instanceof Element)) return;
-    if (t.closest('#theme-toggle')) {
+    if (t.closest('#side-toggle')) {
+      sideOff = !sideOff;
+      paintSide();
+      writeCookie(SIDE_KEY, sideOff ? 'off' : 'on');
+    } else if (t.closest('#theme-toggle')) {
       var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
       document.documentElement.setAttribute('data-theme', next);
       writeCookie(THEME_KEY, next);
@@ -262,20 +273,21 @@ hr.rule { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
 <header class="nav wrap">
 <div class="nav-left">
   <div class="brand">
-    <a href="https://www.x-cmd.com" data-xcmd-home>X-CMD</a>
-    <span class="slash" aria-hidden="true">/</span>
     <a class="product" href="/">Mermaid Cookbook</a>
   </div>
   <nav class="nav-links" aria-label="Navigation">
-    <a href="/gallery" aria-current="page">Gallery</a>
+    <a href="/">Examples</a>
     <a href="/views">Views</a>
+    <a href="/ssr">SSR</a>
+    <a href="/echarts">ECharts</a>
     <a href="/gallery/contrast">Deep cases</a>
+    <a href="/gaps">Gaps</a>
     <a href="/docs">Docs</a>
     <a href="/editor">Editor</a>
   </nav>
 </div>
 <div class="nav-actions">
-  <a class="btn small" href="https://www.x-cmd.com/draw/">Draw</a>
+  <button class="side-toggle" id="side-toggle" type="button" aria-label="Toggle categories"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 3v18"/></svg></button>
   <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle theme"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg></button>
   <a class="lang-toggle" id="lang-toggle" href="/zh/gallery/scene/auth-and-login" hreflang="zh-CN" aria-label="Switch language"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M22 22l-5-10-5 10M14 18h6"/></svg><span>中文</span></a>
 </div>
@@ -295,7 +307,7 @@ hr.rule { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
     <div class="nav-tags"><a class="tag" href="/gallery">All examples</a>
     <a class="tag" href="/gallery/contrast">Deep cases</a></div>
   </div>
-  <div class="nav-group"><div class="nav-group-title">Flow &amp; structure</div><div class="nav-tags"><a class="tag" href="/gallery/flowchart-v2">Flowchart <span class="tag-n">5</span></a><a class="tag" href="/gallery/flowchart-elk">Flowchart (ELK layout) <span class="tag-n">1</span></a><a class="tag" href="/gallery/sequence">Sequence diagram <span class="tag-n">5</span></a><a class="tag" href="/gallery/stateDiagram">State diagram <span class="tag-n">4</span></a><a class="tag" href="/gallery/c4">C4 diagram <span class="tag-n">3</span></a><a class="tag" href="/gallery/architecture">Architecture diagram (beta) <span class="tag-n">1</span></a><a class="tag" href="/gallery/block">Block diagram <span class="tag-n">2</span></a><a class="tag" href="/gallery/packet">Packet diagram <span class="tag-n">2</span></a><a class="tag" href="/gallery/usecase">Use case diagram <span class="tag-n">2</span></a><a class="tag" href="/gallery/swimlane">Swimlane diagram <span class="tag-n">2</span></a><a class="tag" href="/gallery/agentflow">Agent flow <span class="tag-n">1</span></a><a class="tag" href="/gallery/eventmodeling">Event modeling <span class="tag-n">1</span></a><a class="tag" href="/gallery/kanban">Kanban diagram <span class="tag-n">2</span></a></div></div><div class="nav-group"><div class="nav-group-title">Time &amp; rhythm</div><div class="nav-tags"><a class="tag" href="/gallery/gantt">Gantt chart <span class="tag-n">3</span></a><a class="tag" href="/gallery/timeline">Timeline <span class="tag-n">2</span></a><a class="tag" href="/gallery/journey">User journey <span class="tag-n">2</span></a></div></div><div class="nav-group"><div class="nav-group-title">Data &amp; comparison</div><div class="nav-tags"><a class="tag" href="/gallery/pie">Pie chart <span class="tag-n">3</span></a><a class="tag" href="/gallery/xychart">XY chart <span class="tag-n">3</span></a><a class="tag" href="/gallery/radar">Radar chart <span class="tag-n">2</span></a><a class="tag" href="/gallery/quadrantChart">Quadrant chart <span class="tag-n">2</span></a><a class="tag" href="/gallery/treemap">Treemap <span class="tag-n">1</span></a><a class="tag" href="/gallery/venn">Venn diagram <span class="tag-n">1</span></a><a class="tag" href="/gallery/ishikawa">Fishbone diagram <span class="tag-n">1</span></a></div></div><div class="nav-group"><div class="nav-group-title">Relation &amp; dependency</div><div class="nav-tags"><a class="tag" href="/gallery/er">ER diagram <span class="tag-n">3</span></a><a class="tag" href="/gallery/classDiagram">Class diagram <span class="tag-n">2</span></a><a class="tag" href="/gallery/requirement">Requirement diagram <span class="tag-n">2</span></a><a class="tag" href="/gallery/sankey">Sankey diagram <span class="tag-n">2</span></a><a class="tag" href="/gallery/gitGraph">Git graph <span class="tag-n">2</span></a><a class="tag" href="/gallery/info">Info diagram <span class="tag-n">1</span></a><a class="tag" href="/gallery/treeView">Tree view <span class="tag-n">1</span></a><a class="tag" href="/gallery/railroad">Railroad diagram <span class="tag-n">1</span></a><a class="tag" href="/gallery/railroadEbnf">Railroad diagram (EBNF) <span class="tag-n">1</span></a><a class="tag" href="/gallery/railroadAbnf">Railroad diagram (ABNF) <span class="tag-n">1</span></a><a class="tag" href="/gallery/railroadPeg">Railroad diagram (PEG) <span class="tag-n">1</span></a></div></div><div class="nav-group"><div class="nav-group-title">Thinking &amp; framing</div><div class="nav-tags"><a class="tag" href="/gallery/mindmap">Mindmap <span class="tag-n">2</span></a><a class="tag" href="/gallery/wardley">Wardley map <span class="tag-n">1</span></a><a class="tag" href="/gallery/cynefin">Cynefin framework <span class="tag-n">1</span></a></div></div>
+  <div class="nav-group"><div class="nav-group-title">Flow &amp; structure</div><div class="nav-tags"><a class="tag" href="/gallery/flowchart-v2">Flowchart <span class="tag-n">9</span></a><a class="tag" href="/gallery/flowchart-elk">Flowchart (ELK layout) <span class="tag-n">1</span></a><a class="tag" href="/gallery/sequence">Sequence diagram <span class="tag-n">9</span></a><a class="tag" href="/gallery/stateDiagram">State diagram <span class="tag-n">7</span></a><a class="tag" href="/gallery/c4">C4 diagram <span class="tag-n">5</span></a><a class="tag" href="/gallery/architecture">Architecture diagram (beta) <span class="tag-n">1</span></a><a class="tag" href="/gallery/block">Block diagram <span class="tag-n">3</span></a><a class="tag" href="/gallery/packet">Packet diagram <span class="tag-n">3</span></a><a class="tag" href="/gallery/usecase">Use case diagram <span class="tag-n">3</span></a><a class="tag" href="/gallery/swimlane">Swimlane diagram <span class="tag-n">3</span></a><a class="tag" href="/gallery/agentflow">Agent flow <span class="tag-n">1</span></a><a class="tag" href="/gallery/eventmodeling">Event modeling <span class="tag-n">1</span></a><a class="tag" href="/gallery/kanban">Kanban diagram <span class="tag-n">2</span></a></div></div><div class="nav-group"><div class="nav-group-title">Time &amp; rhythm</div><div class="nav-tags"><a class="tag" href="/gallery/gantt">Gantt chart <span class="tag-n">5</span></a><a class="tag" href="/gallery/timeline">Timeline <span class="tag-n">3</span></a><a class="tag" href="/gallery/journey">User journey <span class="tag-n">3</span></a></div></div><div class="nav-group"><div class="nav-group-title">Data &amp; comparison</div><div class="nav-tags"><a class="tag" href="/gallery/pie">Pie chart <span class="tag-n">5</span></a><a class="tag" href="/gallery/xychart">XY chart <span class="tag-n">5</span></a><a class="tag" href="/gallery/radar">Radar chart <span class="tag-n">3</span></a><a class="tag" href="/gallery/quadrantChart">Quadrant chart <span class="tag-n">3</span></a><a class="tag" href="/gallery/treemap">Treemap <span class="tag-n">2</span></a><a class="tag" href="/gallery/venn">Venn diagram <span class="tag-n">2</span></a><a class="tag" href="/gallery/ishikawa">Fishbone diagram <span class="tag-n">2</span></a></div></div><div class="nav-group"><div class="nav-group-title">Relation &amp; dependency</div><div class="nav-tags"><a class="tag" href="/gallery/er">ER diagram <span class="tag-n">5</span></a><a class="tag" href="/gallery/classDiagram">Class diagram <span class="tag-n">3</span></a><a class="tag" href="/gallery/requirement">Requirement diagram <span class="tag-n">3</span></a><a class="tag" href="/gallery/sankey">Sankey diagram <span class="tag-n">3</span></a><a class="tag" href="/gallery/gitGraph">Git graph <span class="tag-n">3</span></a><a class="tag" href="/gallery/info">Info diagram <span class="tag-n">1</span></a><a class="tag" href="/gallery/treeView">Tree view <span class="tag-n">2</span></a><a class="tag" href="/gallery/railroad">Railroad diagram <span class="tag-n">1</span></a><a class="tag" href="/gallery/railroadEbnf">Railroad diagram (EBNF) <span class="tag-n">2</span></a><a class="tag" href="/gallery/railroadAbnf">Railroad diagram (ABNF) <span class="tag-n">2</span></a><a class="tag" href="/gallery/railroadPeg">Railroad diagram (PEG) <span class="tag-n">2</span></a></div></div><div class="nav-group"><div class="nav-group-title">Thinking &amp; framing</div><div class="nav-tags"><a class="tag" href="/gallery/mindmap">Mindmap <span class="tag-n">3</span></a><a class="tag" href="/gallery/wardley">Wardley map <span class="tag-n">2</span></a><a class="tag" href="/gallery/cynefin">Cynefin framework <span class="tag-n">2</span></a></div></div>
   <div class="nav-group">
     <div class="nav-group-title">By what you need</div>
     <div class="nav-tags"><a class="tag" href="/gallery/scene/api-request-flow">How one request travels</a><a class="tag on" href="/gallery/scene/auth-and-login">Authentication and sessions</a><a class="tag" href="/gallery/scene/order-lifecycle">Order lifecycle</a><a class="tag" href="/gallery/scene/database-schema">Database schema</a><a class="tag" href="/gallery/scene/system-architecture">System architecture</a><a class="tag" href="/gallery/scene/ci-cd">CI/CD and releases</a><a class="tag" href="/gallery/scene/incident-and-oncall">Incidents and on-call</a><a class="tag" href="/gallery/scene/root-cause">Root cause analysis</a><a class="tag" href="/gallery/scene/roadmap-and-planning">Roadmap and planning</a><a class="tag" href="/gallery/scene/process-and-approvals">Cross-team process</a><a class="tag" href="/gallery/scene/funnel-and-conversion">Funnel and conversion</a><a class="tag" href="/gallery/scene/user-experience">User experience</a><a class="tag" href="/gallery/scene/metrics-and-trends">Metrics and trends</a><a class="tag" href="/gallery/scene/breakdown-and-share">Breakdown and share</a><a class="tag" href="/gallery/scene/prioritisation">Prioritisation and trade-offs</a><a class="tag" href="/gallery/scene/profiles-and-scoring">Profiles and scoring</a><a class="tag" href="/gallery/scene/protocol-and-formats">Protocols and wire formats</a><a class="tag" href="/gallery/scene/grammar-and-syntax">Language grammar</a><a class="tag" href="/gallery/scene/requirements-traceability">Requirements and traceability</a><a class="tag" href="/gallery/scene/product-scope">Product scope</a><a class="tag" href="/gallery/scene/code-and-structure">Code structure</a><a class="tag" href="/gallery/scene/distributed-systems">Distributed systems</a><a class="tag" href="/gallery/scene/data-pipelines">Data pipelines and ETL</a><a class="tag" href="/gallery/scene/git-and-versioning">Git and branching</a><a class="tag" href="/gallery/scene/boards-and-workflow">Boards and workflow</a><a class="tag" href="/gallery/scene/strategy-and-decisions">Strategy and decisions</a><a class="tag" href="/gallery/scene/ai-and-agents">AI and agents</a><a class="tag" href="/gallery/scene/systems-and-hardware">Systems and hardware</a></div>
@@ -389,15 +401,64 @@ hr.rule { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
     <a class="tag" href="/editor?e=seq-oauth-authorization-code">Open in the editor</a>
     <a class="tag draw" href="https://x-cmd.com/draw/mermaid?m=sequenceDiagram%0A%20%20autonumber%0A%20%20participant%20U%20as%20User%0A%20%20participant%20B%20as%20Browser%0A%20%20participant%20A%20as%20App%0A%20%20participant%20I%20as%20IdP%0A%20%20participant%20R%20as%20Resource%20API%0A%0A%20%20U-%3E%3EB%3A%20Open%20protected%20page%0A%20%20B-%3E%3EA%3A%20GET%20%2Fdashboard%0A%20%20A--%3E%3EB%3A%20302%20to%20IdP%20with%20challenge%0A%20%20B-%3E%3EI%3A%20GET%20%2Fauthorize%3Fclient_id%26redirect_uri%26state%0A%20%20I--%3E%3EB%3A%20Login%20form%0A%20%20U-%3E%3EI%3A%20Username%20%2B%20password%0A%20%20I--%3E%3EB%3A%20302%20to%20redirect_uri%20with%20code%20%26%20state%0A%20%20B-%3E%3EA%3A%20GET%20%2Fcallback%3Fcode%26state%0A%20%20A-%3E%3EI%3A%20POST%20%2Ftoken%20(code%20%2B%20client_secret)%0A%20%20I--%3E%3EA%3A%20access_token%20%2B%20refresh_token%0A%20%20A--%3E%3EB%3A%20Set%20session%20cookie%0A%20%20B-%3E%3EA%3A%20GET%20%2Fdashboard%0A%20%20A-%3E%3ER%3A%20GET%20%2Fme%20(Bearer%20token)%0A%20%20R--%3E%3EA%3A%20User%20profile%0A%20%20A--%3E%3EB%3A%20Render%20dashboard" target="_blank" rel="noopener">draw version</a>
   </div>
+</article><article class="ex" id="seq-token-refresh">
+  <div class="ex-head">
+    <h3 class="ex-title">Refreshing an access token</h3>
+    <span class="ex-kind">Sequence diagram</span>
+  </div>
+  <p class="ex-intent">The dance that keeps a session alive without the user noticing.</p>
+  <div class="ex-diagram"></div>
+  <details class="ex-details">
+    <summary>Source</summary>
+    <pre class="code ex-src">sequenceDiagram
+  participant App as App
+  participant API as API
+  participant IdP as IdP
+
+  App-&gt;&gt;API: GET /data (access token)
+  API--&gt;&gt;App: 401 token expired
+  App-&gt;&gt;IdP: POST /token (refresh token)
+  IdP--&gt;&gt;App: new access token + new refresh token
+  App-&gt;&gt;API: GET /data (new access token)
+  API--&gt;&gt;App: 200 OK</pre>
+  </details>
+  <div class="ex-actions">
+    <a class="tag" href="/editor?e=seq-token-refresh">Open in the editor</a>
+    <a class="tag draw" href="https://x-cmd.com/draw/mermaid?m=sequenceDiagram%0A%20%20participant%20App%20as%20App%0A%20%20participant%20API%20as%20API%0A%20%20participant%20IdP%20as%20IdP%0A%0A%20%20App-%3E%3EAPI%3A%20GET%20%2Fdata%20(access%20token)%0A%20%20API--%3E%3EApp%3A%20401%20token%20expired%0A%20%20App-%3E%3EIdP%3A%20POST%20%2Ftoken%20(refresh%20token)%0A%20%20IdP--%3E%3EApp%3A%20new%20access%20token%20%2B%20new%20refresh%20token%0A%20%20App-%3E%3EAPI%3A%20GET%20%2Fdata%20(new%20access%20token)%0A%20%20API--%3E%3EApp%3A%20200%20OK" target="_blank" rel="noopener">draw version</a>
+  </div>
+</article><article class="ex" id="flow-password-reset">
+  <div class="ex-head">
+    <h3 class="ex-title">Password reset, without the footguns</h3>
+    <span class="ex-kind">Flowchart</span>
+  </div>
+  <p class="ex-intent">The flow where a token leak becomes an account takeover if you skip a step.</p>
+  <div class="ex-diagram"></div>
+  <details class="ex-details">
+    <summary>Source</summary>
+    <pre class="code ex-src">flowchart TD
+  forgot[User asks for a reset] --&gt; email[Send a one-time link]
+  email --&gt; open[User clicks the link]
+  open --&gt; check{&quot;Token valid and unused?&quot;}
+  check --&gt;|no| fail[Show an error, do not say which part failed]
+  check --&gt;|yes| strength{&quot;Passes the password policy?&quot;}
+  strength --&gt;|no| retry[Ask for another password]
+  strength --&gt;|yes| set[Set the new password]
+  set --&gt; invalidate[Invalidate every other session]
+  invalidate --&gt; done[Tell the user it changed]</pre>
+  </details>
+  <div class="ex-actions">
+    <a class="tag" href="/editor?e=flow-password-reset">Open in the editor</a>
+    <a class="tag draw" href="https://x-cmd.com/draw/mermaid?m=flowchart%20TD%0A%20%20forgot%5BUser%20asks%20for%20a%20reset%5D%20--%3E%20email%5BSend%20a%20one-time%20link%5D%0A%20%20email%20--%3E%20open%5BUser%20clicks%20the%20link%5D%0A%20%20open%20--%3E%20check%7B%22Token%20valid%20and%20unused%3F%22%7D%0A%20%20check%20--%3E%7Cno%7C%20fail%5BShow%20an%20error%2C%20do%20not%20say%20which%20part%20failed%5D%0A%20%20check%20--%3E%7Cyes%7C%20strength%7B%22Passes%20the%20password%20policy%3F%22%7D%0A%20%20strength%20--%3E%7Cno%7C%20retry%5BAsk%20for%20another%20password%5D%0A%20%20strength%20--%3E%7Cyes%7C%20set%5BSet%20the%20new%20password%5D%0A%20%20set%20--%3E%20invalidate%5BInvalidate%20every%20other%20session%5D%0A%20%20invalidate%20--%3E%20done%5BTell%20the%20user%20it%20changed%5D" target="_blank" rel="noopener">draw version</a>
+  </div>
 </article></div>
     <p class="empty-note" id="empty-note" hidden>No example here yet.</p>
   </main>
   <div class="wrap"><footer class="site-footer"><div class="inner">
-<div class="brand"><a href="https://www.x-cmd.com">X-CMD</a><span class="slash">/</span><span class="product">Mermaid Cookbook</span></div>
+<div class="brand"><span class="product">Mermaid Cookbook</span></div>
 <nav aria-label="Links">
-  <a href="https://github.com/mermaid-cookbook/mermaid-cookbook" target="_blank" rel="noopener">GitHub</a>
+  <a href="/docs">Docs</a>
   <a href="/llms.txt">llms.txt</a>
-  <a href="https://www.x-cmd.com/draw/">Draw</a>
+  <a href="https://github.com/mermaid-cookbook/mermaid-cookbook" target="_blank" rel="noopener">GitHub</a>
 </nav>
 </div></footer></div>
   <script src="/js/gallery.js" defer></script>
