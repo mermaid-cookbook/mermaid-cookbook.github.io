@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Quadrant chart · Mermaid</title>
+  <title>Mermaid Quadrant chart — 3 examples, syntax and when to use it</title>
   <meta name="description" content="Two axes, four quadrants, items placed in them. For prioritising: impact vs effort, price vs value.">
   <link rel="canonical" href="https://mermaid-cookbook.github.io/gallery/quadrantChart">
   <link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/quadrantChart">
@@ -12,7 +12,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Quadrant chart · Mermaid">
+  <meta property="og:title" content="Mermaid Quadrant chart — 3 examples, syntax and when to use it">
   <meta property="og:description" content="Two axes, four quadrants, items placed in them. For prioritising: impact vs effort, price vs value.">
   <meta property="og:url" content="https://mermaid-cookbook.github.io/gallery/quadrantChart">
   <style>/* 站点的共用外壳:配色、栅格、导航、按钮、卡片。
@@ -304,6 +304,13 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   }
   var family = readCookie(PALETTE_KEY) || 'primer';
   pick(family);
+  // 下拉的值要跟 cookie 一致 —— 不然它永远显示第一项
+  function syncSelect() {
+    var sel = document.getElementById('palette');
+    if (sel) sel.value = family;
+  }
+  if (document.body) syncSelect();
+  else document.addEventListener('DOMContentLoaded', syncSelect);
 
   function paintTheme() {
     var btn = document.getElementById('theme-toggle');
@@ -349,6 +356,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   });
 })();
 </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Mermaid Quadrant chart — 3 examples","description":"The practice handbook for Mermaid: 37 diagram types, 115 working examples.","inLanguage":"en","url":"https://mermaid-cookbook.github.io/gallery/quadrantChart","isPartOf":{"@type":"WebSite","name":"The Mermaid Cookbook","url":"https://mermaid-cookbook.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"The Mermaid Cookbook","item":"https://mermaid-cookbook.github.io"},{"@type":"ListItem","position":2,"name":"Quadrant chart","item":"https://mermaid-cookbook.github.io/gallery/quadrantChart"}]}]}</script>
 </head>
 <body>
   <div class="site-header">
@@ -404,6 +412,21 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <div class="nav-tags"><a class="tag" href="/gallery/scene/api-request-flow">How one request travels</a><a class="tag" href="/gallery/scene/auth-and-login">Authentication and sessions</a><a class="tag" href="/gallery/scene/order-lifecycle">Order lifecycle</a><a class="tag" href="/gallery/scene/database-schema">Database schema</a><a class="tag" href="/gallery/scene/system-architecture">System architecture</a><a class="tag" href="/gallery/scene/ci-cd">CI/CD and releases</a><a class="tag" href="/gallery/scene/incident-and-oncall">Incidents and on-call</a><a class="tag" href="/gallery/scene/root-cause">Root cause analysis</a><a class="tag" href="/gallery/scene/roadmap-and-planning">Roadmap and planning</a><a class="tag" href="/gallery/scene/process-and-approvals">Cross-team process</a><a class="tag" href="/gallery/scene/funnel-and-conversion">Funnel and conversion</a><a class="tag" href="/gallery/scene/user-experience">User experience</a><a class="tag" href="/gallery/scene/metrics-and-trends">Metrics and trends</a><a class="tag" href="/gallery/scene/breakdown-and-share">Breakdown and share</a><a class="tag" href="/gallery/scene/prioritisation">Prioritisation and trade-offs</a><a class="tag" href="/gallery/scene/profiles-and-scoring">Profiles and scoring</a><a class="tag" href="/gallery/scene/protocol-and-formats">Protocols and wire formats</a><a class="tag" href="/gallery/scene/grammar-and-syntax">Language grammar</a><a class="tag" href="/gallery/scene/requirements-traceability">Requirements and traceability</a><a class="tag" href="/gallery/scene/product-scope">Product scope</a><a class="tag" href="/gallery/scene/code-and-structure">Code structure</a><a class="tag" href="/gallery/scene/distributed-systems">Distributed systems</a><a class="tag" href="/gallery/scene/data-pipelines">Data pipelines and ETL</a><a class="tag" href="/gallery/scene/git-and-versioning">Git and branching</a><a class="tag" href="/gallery/scene/boards-and-workflow">Boards and workflow</a><a class="tag" href="/gallery/scene/strategy-and-decisions">Strategy and decisions</a><a class="tag" href="/gallery/scene/ai-and-agents">AI and agents</a><a class="tag" href="/gallery/scene/systems-and-hardware">Systems and hardware</a></div>
   </div>
 </nav>
+    <section class="kind-lead">
+  <p class="kind-purpose">Two axes, four quadrants, items placed in them. For prioritising: impact vs effort, price vs value.</p>
+  <p class="kind-kw"><code>quadrantChart</code></p>
+  <div class="kind-snips">
+    <h2>Syntax</h2>
+    <div class="kind-snip"><div class="kind-snip-label">四象限</div><pre class="code">quadrantChart
+  title 取舍
+  x-axis 低 --&gt; 高
+  y-axis 低 --&gt; 高
+  quadrant-1 重点做
+  A: [0.8, 0.7]</pre></div>
+  </div>
+  <p class="kind-draw"><b>x-cmd/draw</b> — Same quadrants; draw lets you colour points and label each one.</p>
+  <p class="kind-docs"><a href="https://mermaid.js.org/syntax/quadrantChart.html" target="_blank" rel="noopener">Official Mermaid docs ↗</a></p>
+</section>
     <div class="gallery-grid" id="gallery"><article class="ex" id="quadrant-roadmap-priorities">
   <div class="ex-head">
     <h3 class="ex-title">What to build next</h3>
@@ -411,7 +434,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Impact against effort. The quadrant labels do the arguing for you.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">quadrantChart
     title Roadmap candidates
@@ -439,7 +462,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">A positioning problem: which channels deserve more budget.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">quadrantChart
     title Channels — reach vs conversion
@@ -466,7 +489,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Impact against likelihood — the quadrant labels are the decision.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">quadrantChart
     title Risk review

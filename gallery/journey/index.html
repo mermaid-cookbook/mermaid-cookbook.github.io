@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>User journey · Mermaid</title>
+  <title>Mermaid User journey — 3 examples, syntax and when to use it</title>
   <meta name="description" content="A path through a product with a satisfaction score at each step. Shows where the experience dips.">
   <link rel="canonical" href="https://mermaid-cookbook.github.io/gallery/journey">
   <link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/journey">
@@ -12,7 +12,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="User journey · Mermaid">
+  <meta property="og:title" content="Mermaid User journey — 3 examples, syntax and when to use it">
   <meta property="og:description" content="A path through a product with a satisfaction score at each step. Shows where the experience dips.">
   <meta property="og:url" content="https://mermaid-cookbook.github.io/gallery/journey">
   <style>/* 站点的共用外壳:配色、栅格、导航、按钮、卡片。
@@ -304,6 +304,13 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   }
   var family = readCookie(PALETTE_KEY) || 'primer';
   pick(family);
+  // 下拉的值要跟 cookie 一致 —— 不然它永远显示第一项
+  function syncSelect() {
+    var sel = document.getElementById('palette');
+    if (sel) sel.value = family;
+  }
+  if (document.body) syncSelect();
+  else document.addEventListener('DOMContentLoaded', syncSelect);
 
   function paintTheme() {
     var btn = document.getElementById('theme-toggle');
@@ -349,6 +356,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   });
 })();
 </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Mermaid User journey — 3 examples","description":"The practice handbook for Mermaid: 37 diagram types, 115 working examples.","inLanguage":"en","url":"https://mermaid-cookbook.github.io/gallery/journey","isPartOf":{"@type":"WebSite","name":"The Mermaid Cookbook","url":"https://mermaid-cookbook.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"The Mermaid Cookbook","item":"https://mermaid-cookbook.github.io"},{"@type":"ListItem","position":2,"name":"User journey","item":"https://mermaid-cookbook.github.io/gallery/journey"}]}]}</script>
 </head>
 <body>
   <div class="site-header">
@@ -404,6 +412,20 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <div class="nav-tags"><a class="tag" href="/gallery/scene/api-request-flow">How one request travels</a><a class="tag" href="/gallery/scene/auth-and-login">Authentication and sessions</a><a class="tag" href="/gallery/scene/order-lifecycle">Order lifecycle</a><a class="tag" href="/gallery/scene/database-schema">Database schema</a><a class="tag" href="/gallery/scene/system-architecture">System architecture</a><a class="tag" href="/gallery/scene/ci-cd">CI/CD and releases</a><a class="tag" href="/gallery/scene/incident-and-oncall">Incidents and on-call</a><a class="tag" href="/gallery/scene/root-cause">Root cause analysis</a><a class="tag" href="/gallery/scene/roadmap-and-planning">Roadmap and planning</a><a class="tag" href="/gallery/scene/process-and-approvals">Cross-team process</a><a class="tag" href="/gallery/scene/funnel-and-conversion">Funnel and conversion</a><a class="tag" href="/gallery/scene/user-experience">User experience</a><a class="tag" href="/gallery/scene/metrics-and-trends">Metrics and trends</a><a class="tag" href="/gallery/scene/breakdown-and-share">Breakdown and share</a><a class="tag" href="/gallery/scene/prioritisation">Prioritisation and trade-offs</a><a class="tag" href="/gallery/scene/profiles-and-scoring">Profiles and scoring</a><a class="tag" href="/gallery/scene/protocol-and-formats">Protocols and wire formats</a><a class="tag" href="/gallery/scene/grammar-and-syntax">Language grammar</a><a class="tag" href="/gallery/scene/requirements-traceability">Requirements and traceability</a><a class="tag" href="/gallery/scene/product-scope">Product scope</a><a class="tag" href="/gallery/scene/code-and-structure">Code structure</a><a class="tag" href="/gallery/scene/distributed-systems">Distributed systems</a><a class="tag" href="/gallery/scene/data-pipelines">Data pipelines and ETL</a><a class="tag" href="/gallery/scene/git-and-versioning">Git and branching</a><a class="tag" href="/gallery/scene/boards-and-workflow">Boards and workflow</a><a class="tag" href="/gallery/scene/strategy-and-decisions">Strategy and decisions</a><a class="tag" href="/gallery/scene/ai-and-agents">AI and agents</a><a class="tag" href="/gallery/scene/systems-and-hardware">Systems and hardware</a></div>
   </div>
 </nav>
+    <section class="kind-lead">
+  <p class="kind-purpose">A path through a product with a satisfaction score at each step. Shows where the experience dips.</p>
+  <p class="kind-kw"><code>journey</code></p>
+  <div class="kind-snips">
+    <h2>Syntax</h2>
+    <div class="kind-snip"><div class="kind-snip-label">用户旅程</div><pre class="code">journey
+  title 体验
+  section 首次
+    看到广告: 4: 用户
+    注册: 2: 用户</pre></div>
+  </div>
+  <p class="kind-draw"><b>x-cmd/draw</b> — Same chart; draw adds URL sharing.</p>
+  <p class="kind-docs"><a href="https://mermaid.js.org/syntax/userJourney.html" target="_blank" rel="noopener">Official Mermaid docs ↗</a></p>
+</section>
     <div class="gallery-grid" id="gallery"><article class="ex" id="journey-signup">
   <div class="ex-head">
     <h3 class="ex-title">Signup journey, with the dip</h3>
@@ -411,7 +433,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Satisfaction per step. The dip is the point — it says exactly where to fix the product.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">journey
   title Signing up for the product
@@ -438,7 +460,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">The support experience as the customer sees it — the handover is usually where the score drops.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">journey
   title Getting a refund
@@ -465,7 +487,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Where trust is lost and regained — the score tells you which step to fix first.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">journey
   title Getting a refund

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CI/CD 与发布 · Mermaid</title>
+  <title>CI/CD 与发布 · Mermaid Cookbook</title>
   <meta name="description" content="流水线做了什么、会在哪儿挂、什么时候发布。">
   <link rel="canonical" href="https://mermaid-cookbook.github.io/zh/gallery/scene/ci-cd">
   <link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/scene/ci-cd">
@@ -12,7 +12,7 @@
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="CI/CD 与发布 · Mermaid">
+  <meta property="og:title" content="CI/CD 与发布 · Mermaid Cookbook">
   <meta property="og:description" content="流水线做了什么、会在哪儿挂、什么时候发布。">
   <meta property="og:url" content="https://mermaid-cookbook.github.io/zh/gallery/scene/ci-cd">
   <style>/* 站点的共用外壳:配色、栅格、导航、按钮、卡片。
@@ -304,6 +304,13 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   }
   var family = readCookie(PALETTE_KEY) || 'primer';
   pick(family);
+  // 下拉的值要跟 cookie 一致 —— 不然它永远显示第一项
+  function syncSelect() {
+    var sel = document.getElementById('palette');
+    if (sel) sel.value = family;
+  }
+  if (document.body) syncSelect();
+  else document.addEventListener('DOMContentLoaded', syncSelect);
 
   function paintTheme() {
     var btn = document.getElementById('theme-toggle');
@@ -349,6 +356,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   });
 })();
 </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Mermaid 菜谱","description":"mermaid 的做法手册:37 种图、115 个跑得通的样例。","inLanguage":"zh-CN","url":"https://mermaid-cookbook.github.io/zh/gallery/scene/ci-cd","isPartOf":{"@type":"WebSite","name":"The Mermaid Cookbook","url":"https://mermaid-cookbook.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mermaid 菜谱","item":"https://mermaid-cookbook.github.io"}]}]}</script>
 </head>
 <body>
   <div class="site-header">
@@ -404,6 +412,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <div class="nav-tags"><a class="tag" href="/zh/gallery/scene/api-request-flow">一次请求怎么走完</a><a class="tag" href="/zh/gallery/scene/auth-and-login">认证与会话</a><a class="tag" href="/zh/gallery/scene/order-lifecycle">订单的生命周期</a><a class="tag" href="/zh/gallery/scene/database-schema">数据库表结构</a><a class="tag" href="/zh/gallery/scene/system-architecture">系统架构</a><a class="tag on" href="/zh/gallery/scene/ci-cd">CI/CD 与发布</a><a class="tag" href="/zh/gallery/scene/incident-and-oncall">事故与值班</a><a class="tag" href="/zh/gallery/scene/root-cause">根因分析</a><a class="tag" href="/zh/gallery/scene/roadmap-and-planning">路线图与计划</a><a class="tag" href="/zh/gallery/scene/process-and-approvals">跨团队流程</a><a class="tag" href="/zh/gallery/scene/funnel-and-conversion">漏斗与转化</a><a class="tag" href="/zh/gallery/scene/user-experience">用户体验</a><a class="tag" href="/zh/gallery/scene/metrics-and-trends">指标与趋势</a><a class="tag" href="/zh/gallery/scene/breakdown-and-share">构成与占比</a><a class="tag" href="/zh/gallery/scene/prioritisation">取舍与优先级</a><a class="tag" href="/zh/gallery/scene/profiles-and-scoring">画像与评分</a><a class="tag" href="/zh/gallery/scene/protocol-and-formats">协议与线上格式</a><a class="tag" href="/zh/gallery/scene/grammar-and-syntax">语言的文法</a><a class="tag" href="/zh/gallery/scene/requirements-traceability">需求与追溯</a><a class="tag" href="/zh/gallery/scene/product-scope">产品范围</a><a class="tag" href="/zh/gallery/scene/code-and-structure">代码结构</a><a class="tag" href="/zh/gallery/scene/distributed-systems">分布式系统</a><a class="tag" href="/zh/gallery/scene/data-pipelines">数据流水线与 ETL</a><a class="tag" href="/zh/gallery/scene/git-and-versioning">Git 与分支策略</a><a class="tag" href="/zh/gallery/scene/boards-and-workflow">看板与工作流</a><a class="tag" href="/zh/gallery/scene/strategy-and-decisions">战略与决策</a><a class="tag" href="/zh/gallery/scene/ai-and-agents">AI 与 agent</a><a class="tag" href="/zh/gallery/scene/systems-and-hardware">系统与硬件</a></div>
   </div>
 </nav>
+    
     <div class="gallery-grid" id="gallery"><article class="ex" id="flow-cicd-pipeline">
   <div class="ex-head">
     <h3 class="ex-title">带质量门的 CI/CD 流水线</h3>
@@ -411,7 +420,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">人人都有的那条流水线:构建、测试、卡口、发布 —— 以及卡口不过会怎样。</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">flowchart LR
   commit[&quot;Push to main&quot;] --&gt; build[&quot;Build &amp; unit test&quot;]
@@ -438,7 +447,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">一次构建能处在哪些状态 —— 包括 flaky,那个谁都不建模、却人人都有的状态。</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">stateDiagram-v2
   [*] --&gt; Queued
@@ -463,7 +472,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">把工作摊在日历上,并且把「谁卡着谁」写成依赖。</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">gantt
   title Release 2.4
@@ -489,7 +498,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">新代码放给谁,以及什么时候停下来。</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">flowchart TD
   deploy[Deploy behind a flag] --&gt; pct{&quot;Percentage?&quot;}

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mindmap · Mermaid</title>
+  <title>Mermaid Mindmap — 3 examples, syntax and when to use it</title>
   <meta name="description" content="One idea branching into everything related to it. Brainstorms, study notes, structure discovery.">
   <link rel="canonical" href="https://mermaid-cookbook.github.io/gallery/mindmap">
   <link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/mindmap">
@@ -12,7 +12,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Mindmap · Mermaid">
+  <meta property="og:title" content="Mermaid Mindmap — 3 examples, syntax and when to use it">
   <meta property="og:description" content="One idea branching into everything related to it. Brainstorms, study notes, structure discovery.">
   <meta property="og:url" content="https://mermaid-cookbook.github.io/gallery/mindmap">
   <style>/* 站点的共用外壳:配色、栅格、导航、按钮、卡片。
@@ -304,6 +304,13 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   }
   var family = readCookie(PALETTE_KEY) || 'primer';
   pick(family);
+  // 下拉的值要跟 cookie 一致 —— 不然它永远显示第一项
+  function syncSelect() {
+    var sel = document.getElementById('palette');
+    if (sel) sel.value = family;
+  }
+  if (document.body) syncSelect();
+  else document.addEventListener('DOMContentLoaded', syncSelect);
 
   function paintTheme() {
     var btn = document.getElementById('theme-toggle');
@@ -349,6 +356,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   });
 })();
 </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Mermaid Mindmap — 3 examples","description":"The practice handbook for Mermaid: 37 diagram types, 115 working examples.","inLanguage":"en","url":"https://mermaid-cookbook.github.io/gallery/mindmap","isPartOf":{"@type":"WebSite","name":"The Mermaid Cookbook","url":"https://mermaid-cookbook.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"The Mermaid Cookbook","item":"https://mermaid-cookbook.github.io"},{"@type":"ListItem","position":2,"name":"Mindmap","item":"https://mermaid-cookbook.github.io/gallery/mindmap"}]}]}</script>
 </head>
 <body>
   <div class="site-header">
@@ -404,6 +412,20 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <div class="nav-tags"><a class="tag" href="/gallery/scene/api-request-flow">How one request travels</a><a class="tag" href="/gallery/scene/auth-and-login">Authentication and sessions</a><a class="tag" href="/gallery/scene/order-lifecycle">Order lifecycle</a><a class="tag" href="/gallery/scene/database-schema">Database schema</a><a class="tag" href="/gallery/scene/system-architecture">System architecture</a><a class="tag" href="/gallery/scene/ci-cd">CI/CD and releases</a><a class="tag" href="/gallery/scene/incident-and-oncall">Incidents and on-call</a><a class="tag" href="/gallery/scene/root-cause">Root cause analysis</a><a class="tag" href="/gallery/scene/roadmap-and-planning">Roadmap and planning</a><a class="tag" href="/gallery/scene/process-and-approvals">Cross-team process</a><a class="tag" href="/gallery/scene/funnel-and-conversion">Funnel and conversion</a><a class="tag" href="/gallery/scene/user-experience">User experience</a><a class="tag" href="/gallery/scene/metrics-and-trends">Metrics and trends</a><a class="tag" href="/gallery/scene/breakdown-and-share">Breakdown and share</a><a class="tag" href="/gallery/scene/prioritisation">Prioritisation and trade-offs</a><a class="tag" href="/gallery/scene/profiles-and-scoring">Profiles and scoring</a><a class="tag" href="/gallery/scene/protocol-and-formats">Protocols and wire formats</a><a class="tag" href="/gallery/scene/grammar-and-syntax">Language grammar</a><a class="tag" href="/gallery/scene/requirements-traceability">Requirements and traceability</a><a class="tag" href="/gallery/scene/product-scope">Product scope</a><a class="tag" href="/gallery/scene/code-and-structure">Code structure</a><a class="tag" href="/gallery/scene/distributed-systems">Distributed systems</a><a class="tag" href="/gallery/scene/data-pipelines">Data pipelines and ETL</a><a class="tag" href="/gallery/scene/git-and-versioning">Git and branching</a><a class="tag" href="/gallery/scene/boards-and-workflow">Boards and workflow</a><a class="tag" href="/gallery/scene/strategy-and-decisions">Strategy and decisions</a><a class="tag" href="/gallery/scene/ai-and-agents">AI and agents</a><a class="tag" href="/gallery/scene/systems-and-hardware">Systems and hardware</a></div>
   </div>
 </nav>
+    <section class="kind-lead">
+  <p class="kind-purpose">One idea branching into everything related to it. Brainstorms, study notes, structure discovery.</p>
+  <p class="kind-kw"><code>mindmap</code></p>
+  <div class="kind-snips">
+    <h2>Syntax</h2>
+    <div class="kind-snip"><div class="kind-snip-label">导图</div><pre class="code">mindmap
+  root((主题))
+    分支一
+      要点
+    分支二</pre></div>
+  </div>
+  <p class="kind-draw"><b>x-cmd/draw</b> — Same source; draw's mindmap has radial, tree and capsule layouts, and node styling a plain mermaid mindmap cannot do.</p>
+  <p class="kind-docs"><a href="https://mermaid.js.org/syntax/mindmap.html" target="_blank" rel="noopener">Official Mermaid docs ↗</a></p>
+</section>
     <div class="gallery-grid" id="gallery"><article class="ex" id="mindmap-learning-topic">
   <div class="ex-head">
     <h3 class="ex-title">A topic broken down</h3>
@@ -411,7 +433,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">One idea branching into everything you know about it. Notes, brainstorms, syllabus maps.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">mindmap
   root((Distributed systems))
@@ -442,7 +464,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">A checklist as a tree — the shape you actually want when you are panicking at 3am.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">mindmap
   root((Alert fired))
@@ -473,7 +495,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">A body of work organised by what you want from it, not by when you read it.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">mindmap
   root((Reading list))

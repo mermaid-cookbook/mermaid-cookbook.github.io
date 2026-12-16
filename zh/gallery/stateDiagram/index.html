@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>状态图 · Mermaid</title>
+  <title>Mermaid 状态图 —— 7 个样例、语法与什么时候用</title>
   <meta name="description" content="一个东西的生命周期:它能处在哪些状态、什么让它在状态之间迁移。凡是有「待处理 / 进行中 / 已关闭」的东西 —— 订单、工单、账号。">
   <link rel="canonical" href="https://mermaid-cookbook.github.io/zh/gallery/stateDiagram">
   <link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/stateDiagram">
@@ -12,7 +12,7 @@
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="状态图 · Mermaid">
+  <meta property="og:title" content="Mermaid 状态图 —— 7 个样例、语法与什么时候用">
   <meta property="og:description" content="一个东西的生命周期:它能处在哪些状态、什么让它在状态之间迁移。凡是有「待处理 / 进行中 / 已关闭」的东西 —— 订单、工单、账号。">
   <meta property="og:url" content="https://mermaid-cookbook.github.io/zh/gallery/stateDiagram">
   <style>/* 站点的共用外壳:配色、栅格、导航、按钮、卡片。
@@ -304,6 +304,13 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   }
   var family = readCookie(PALETTE_KEY) || 'primer';
   pick(family);
+  // 下拉的值要跟 cookie 一致 —— 不然它永远显示第一项
+  function syncSelect() {
+    var sel = document.getElementById('palette');
+    if (sel) sel.value = family;
+  }
+  if (document.body) syncSelect();
+  else document.addEventListener('DOMContentLoaded', syncSelect);
 
   function paintTheme() {
     var btn = document.getElementById('theme-toggle');
@@ -349,6 +356,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   });
 })();
 </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Mermaid 状态图 —— 7 个样例","description":"mermaid 的做法手册:37 种图、115 个跑得通的样例。","inLanguage":"zh-CN","url":"https://mermaid-cookbook.github.io/zh/gallery/stateDiagram","isPartOf":{"@type":"WebSite","name":"The Mermaid Cookbook","url":"https://mermaid-cookbook.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mermaid 菜谱","item":"https://mermaid-cookbook.github.io"},{"@type":"ListItem","position":2,"name":"状态图","item":"https://mermaid-cookbook.github.io/zh/gallery/stateDiagram"}]}]}</script>
 </head>
 <body>
   <div class="site-header">
@@ -404,6 +412,26 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <div class="nav-tags"><a class="tag" href="/zh/gallery/scene/api-request-flow">一次请求怎么走完</a><a class="tag" href="/zh/gallery/scene/auth-and-login">认证与会话</a><a class="tag" href="/zh/gallery/scene/order-lifecycle">订单的生命周期</a><a class="tag" href="/zh/gallery/scene/database-schema">数据库表结构</a><a class="tag" href="/zh/gallery/scene/system-architecture">系统架构</a><a class="tag" href="/zh/gallery/scene/ci-cd">CI/CD 与发布</a><a class="tag" href="/zh/gallery/scene/incident-and-oncall">事故与值班</a><a class="tag" href="/zh/gallery/scene/root-cause">根因分析</a><a class="tag" href="/zh/gallery/scene/roadmap-and-planning">路线图与计划</a><a class="tag" href="/zh/gallery/scene/process-and-approvals">跨团队流程</a><a class="tag" href="/zh/gallery/scene/funnel-and-conversion">漏斗与转化</a><a class="tag" href="/zh/gallery/scene/user-experience">用户体验</a><a class="tag" href="/zh/gallery/scene/metrics-and-trends">指标与趋势</a><a class="tag" href="/zh/gallery/scene/breakdown-and-share">构成与占比</a><a class="tag" href="/zh/gallery/scene/prioritisation">取舍与优先级</a><a class="tag" href="/zh/gallery/scene/profiles-and-scoring">画像与评分</a><a class="tag" href="/zh/gallery/scene/protocol-and-formats">协议与线上格式</a><a class="tag" href="/zh/gallery/scene/grammar-and-syntax">语言的文法</a><a class="tag" href="/zh/gallery/scene/requirements-traceability">需求与追溯</a><a class="tag" href="/zh/gallery/scene/product-scope">产品范围</a><a class="tag" href="/zh/gallery/scene/code-and-structure">代码结构</a><a class="tag" href="/zh/gallery/scene/distributed-systems">分布式系统</a><a class="tag" href="/zh/gallery/scene/data-pipelines">数据流水线与 ETL</a><a class="tag" href="/zh/gallery/scene/git-and-versioning">Git 与分支策略</a><a class="tag" href="/zh/gallery/scene/boards-and-workflow">看板与工作流</a><a class="tag" href="/zh/gallery/scene/strategy-and-decisions">战略与决策</a><a class="tag" href="/zh/gallery/scene/ai-and-agents">AI 与 agent</a><a class="tag" href="/zh/gallery/scene/systems-and-hardware">系统与硬件</a></div>
   </div>
 </nav>
+    <section class="kind-lead">
+  <p class="kind-purpose">一个东西的生命周期:它能处在哪些状态、什么让它在状态之间迁移。凡是有「待处理 / 进行中 / 已关闭」的东西 —— 订单、工单、账号。</p>
+  <p class="kind-kw"><code>stateDiagram</code> <code>stateDiagram-v2</code></p>
+  <div class="kind-snips">
+    <h2>语法</h2>
+    <div class="kind-snip"><div class="kind-snip-label">基本状态机</div><pre class="code">stateDiagram-v2
+  [*] --&gt; 待处理
+  待处理 --&gt; 进行中 : 开始
+  进行中 --&gt; 已完成 : 结束
+  已完成 --&gt; [*]</pre></div>
+    <div class="kind-snip"><div class="kind-snip-label">组合态</div><pre class="code">stateDiagram-v2
+  state 进行中 {
+    [*] --&gt; 执行
+    执行 --&gt; [*]
+  }
+  待处理 --&gt; 进行中</pre></div>
+  </div>
+  <p class="kind-draw"><b>x-cmd/draw</b> — 同一份源码。draw 保留组合态,把 &lt;&lt;fork&gt;&gt;/&lt;&lt;join&gt;&gt; 当普通判定 —— 换来的是一个能贴进工单的 URL。</p>
+  <p class="kind-docs"><a href="https://mermaid.js.org/syntax/stateDiagram.html" target="_blank" rel="noopener">Mermaid 官方文档 ↗</a></p>
+</section>
     <div class="gallery-grid" id="gallery"><article class="ex" id="state-order-lifecycle">
   <div class="ex-head">
     <h3 class="ex-title">订单生命周期</h3>
@@ -411,7 +439,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">订单能处在哪些状态、什么让它迁移。有人问「我订单到哪了」时,贴这张图。</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">stateDiagram-v2
   [*] --&gt; Created
@@ -437,7 +465,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">一张带升级、转派,以及一个容易忘掉的「等客户回复」状态的工单。</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">stateDiagram-v2
   [*] --&gt; New
@@ -463,7 +491,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">一次构建能处在哪些状态 —— 包括 flaky,那个谁都不建模、却人人都有的状态。</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">stateDiagram-v2
   [*] --&gt; Queued
@@ -488,7 +516,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">访问令牌、刷新令牌,以及用户既没登录也没登出的那段时间。</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">stateDiagram-v2
   [*] --&gt; Anonymous
@@ -512,7 +540,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">一个发布现在到哪了 —— 包括那些「一半」的状态。</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">stateDiagram-v2
   [*] --&gt; Building
@@ -538,7 +566,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">商业上的那些状态 —— 以及决定钱到不到账的那一个。</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">stateDiagram-v2
   [*] --&gt; Trialing
@@ -563,7 +591,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">它在谁手上,在等什么。</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">stateDiagram-v2
   [*] --&gt; Draft

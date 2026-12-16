@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>甘特图 · Mermaid</title>
+  <title>Mermaid 甘特图 —— 5 个样例、语法与什么时候用</title>
   <meta name="description" content="把工作摊在时间轴上:什么时候开始、谁依赖谁、什么时候到期。大家最想要的那张计划图。">
   <link rel="canonical" href="https://mermaid-cookbook.github.io/zh/gallery/gantt">
   <link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/gantt">
@@ -12,7 +12,7 @@
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="甘特图 · Mermaid">
+  <meta property="og:title" content="Mermaid 甘特图 —— 5 个样例、语法与什么时候用">
   <meta property="og:description" content="把工作摊在时间轴上:什么时候开始、谁依赖谁、什么时候到期。大家最想要的那张计划图。">
   <meta property="og:url" content="https://mermaid-cookbook.github.io/zh/gallery/gantt">
   <style>/* 站点的共用外壳:配色、栅格、导航、按钮、卡片。
@@ -304,6 +304,13 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   }
   var family = readCookie(PALETTE_KEY) || 'primer';
   pick(family);
+  // 下拉的值要跟 cookie 一致 —— 不然它永远显示第一项
+  function syncSelect() {
+    var sel = document.getElementById('palette');
+    if (sel) sel.value = family;
+  }
+  if (document.body) syncSelect();
+  else document.addEventListener('DOMContentLoaded', syncSelect);
 
   function paintTheme() {
     var btn = document.getElementById('theme-toggle');
@@ -349,6 +356,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   });
 })();
 </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Mermaid 甘特图 —— 5 个样例","description":"mermaid 的做法手册:37 种图、115 个跑得通的样例。","inLanguage":"zh-CN","url":"https://mermaid-cookbook.github.io/zh/gallery/gantt","isPartOf":{"@type":"WebSite","name":"The Mermaid Cookbook","url":"https://mermaid-cookbook.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mermaid 菜谱","item":"https://mermaid-cookbook.github.io"},{"@type":"ListItem","position":2,"name":"甘特图","item":"https://mermaid-cookbook.github.io/zh/gallery/gantt"}]}]}</script>
 </head>
 <body>
   <div class="site-header">
@@ -404,6 +412,21 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <div class="nav-tags"><a class="tag" href="/zh/gallery/scene/api-request-flow">一次请求怎么走完</a><a class="tag" href="/zh/gallery/scene/auth-and-login">认证与会话</a><a class="tag" href="/zh/gallery/scene/order-lifecycle">订单的生命周期</a><a class="tag" href="/zh/gallery/scene/database-schema">数据库表结构</a><a class="tag" href="/zh/gallery/scene/system-architecture">系统架构</a><a class="tag" href="/zh/gallery/scene/ci-cd">CI/CD 与发布</a><a class="tag" href="/zh/gallery/scene/incident-and-oncall">事故与值班</a><a class="tag" href="/zh/gallery/scene/root-cause">根因分析</a><a class="tag" href="/zh/gallery/scene/roadmap-and-planning">路线图与计划</a><a class="tag" href="/zh/gallery/scene/process-and-approvals">跨团队流程</a><a class="tag" href="/zh/gallery/scene/funnel-and-conversion">漏斗与转化</a><a class="tag" href="/zh/gallery/scene/user-experience">用户体验</a><a class="tag" href="/zh/gallery/scene/metrics-and-trends">指标与趋势</a><a class="tag" href="/zh/gallery/scene/breakdown-and-share">构成与占比</a><a class="tag" href="/zh/gallery/scene/prioritisation">取舍与优先级</a><a class="tag" href="/zh/gallery/scene/profiles-and-scoring">画像与评分</a><a class="tag" href="/zh/gallery/scene/protocol-and-formats">协议与线上格式</a><a class="tag" href="/zh/gallery/scene/grammar-and-syntax">语言的文法</a><a class="tag" href="/zh/gallery/scene/requirements-traceability">需求与追溯</a><a class="tag" href="/zh/gallery/scene/product-scope">产品范围</a><a class="tag" href="/zh/gallery/scene/code-and-structure">代码结构</a><a class="tag" href="/zh/gallery/scene/distributed-systems">分布式系统</a><a class="tag" href="/zh/gallery/scene/data-pipelines">数据流水线与 ETL</a><a class="tag" href="/zh/gallery/scene/git-and-versioning">Git 与分支策略</a><a class="tag" href="/zh/gallery/scene/boards-and-workflow">看板与工作流</a><a class="tag" href="/zh/gallery/scene/strategy-and-decisions">战略与决策</a><a class="tag" href="/zh/gallery/scene/ai-and-agents">AI 与 agent</a><a class="tag" href="/zh/gallery/scene/systems-and-hardware">系统与硬件</a></div>
   </div>
 </nav>
+    <section class="kind-lead">
+  <p class="kind-purpose">把工作摊在时间轴上:什么时候开始、谁依赖谁、什么时候到期。大家最想要的那张计划图。</p>
+  <p class="kind-kw"><code>gantt</code></p>
+  <div class="kind-snips">
+    <h2>语法</h2>
+    <div class="kind-snip"><div class="kind-snip-label">一段排期</div><pre class="code">gantt
+  title 计划
+  dateFormat YYYY-MM-DD
+  section A
+  任务一 :done, t1, 2026-01-01, 5d
+  任务二 :active, t2, after t1, 3d</pre></div>
+  </div>
+  <p class="kind-draw"><b>x-cmd/draw</b> — 同一份源码;draw 把甘特图渲染成一个 URL —— 计划可以直接内嵌进 README,改参数就能更新。</p>
+  <p class="kind-docs"><a href="https://mermaid.js.org/syntax/gantt.html" target="_blank" rel="noopener">Mermaid 官方文档 ↗</a></p>
+</section>
     <div class="gallery-grid" id="gallery"><article class="ex" id="gantt-release-plan">
   <div class="ex-head">
     <h3 class="ex-title">带依赖的发布计划</h3>
@@ -411,7 +434,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">把工作摊在日历上,并且把「谁卡着谁」写成依赖。</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">gantt
   title Release 2.4
@@ -437,7 +460,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">一份给「人」看的计划,而不是给团队看的 —— 形状本身就是信息。</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">gantt
   title Onboarding — first 30 days
@@ -463,7 +486,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">一次迁移怎么分片切过去,切换本身是一个里程碑。</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">gantt
   title Postgres → Aurora migration
@@ -491,7 +514,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">谁什么时候入职,哪个岗位卡着其他人。</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">gantt
   title Q1 hiring plan
@@ -515,7 +538,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">漏洞是要关掉的,不只是记一笔。顺序有讲究。</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">gantt
   title Security hardening

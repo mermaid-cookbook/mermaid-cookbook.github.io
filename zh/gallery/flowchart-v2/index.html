@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>流程图 · Mermaid</title>
+  <title>Mermaid 流程图 —— 9 个样例、语法与什么时候用</title>
   <meta name="description" content="谁做什么、什么顺序、哪里分叉。流程里有岔路时的默认选择。">
   <link rel="canonical" href="https://mermaid-cookbook.github.io/zh/gallery/flowchart-v2">
   <link rel="alternate" hreflang="zh-CN" href="https://mermaid-cookbook.github.io/zh/gallery/flowchart-v2">
@@ -12,7 +12,7 @@
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="流程图 · Mermaid">
+  <meta property="og:title" content="Mermaid 流程图 —— 9 个样例、语法与什么时候用">
   <meta property="og:description" content="谁做什么、什么顺序、哪里分叉。流程里有岔路时的默认选择。">
   <meta property="og:url" content="https://mermaid-cookbook.github.io/zh/gallery/flowchart-v2">
   <style>/* 站点的共用外壳:配色、栅格、导航、按钮、卡片。
@@ -304,6 +304,13 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   }
   var family = readCookie(PALETTE_KEY) || 'primer';
   pick(family);
+  // 下拉的值要跟 cookie 一致 —— 不然它永远显示第一项
+  function syncSelect() {
+    var sel = document.getElementById('palette');
+    if (sel) sel.value = family;
+  }
+  if (document.body) syncSelect();
+  else document.addEventListener('DOMContentLoaded', syncSelect);
 
   function paintTheme() {
     var btn = document.getElementById('theme-toggle');
@@ -349,6 +356,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   });
 })();
 </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Mermaid 流程图 —— 9 个样例","description":"mermaid 的做法手册:37 种图、115 个跑得通的样例。","inLanguage":"zh-CN","url":"https://mermaid-cookbook.github.io/zh/gallery/flowchart-v2","isPartOf":{"@type":"WebSite","name":"The Mermaid Cookbook","url":"https://mermaid-cookbook.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mermaid 菜谱","item":"https://mermaid-cookbook.github.io"},{"@type":"ListItem","position":2,"name":"流程图","item":"https://mermaid-cookbook.github.io/zh/gallery/flowchart-v2"}]}]}</script>
 </head>
 <body>
   <div class="site-header">
@@ -404,6 +412,33 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <div class="nav-tags"><a class="tag" href="/zh/gallery/scene/api-request-flow">一次请求怎么走完</a><a class="tag" href="/zh/gallery/scene/auth-and-login">认证与会话</a><a class="tag" href="/zh/gallery/scene/order-lifecycle">订单的生命周期</a><a class="tag" href="/zh/gallery/scene/database-schema">数据库表结构</a><a class="tag" href="/zh/gallery/scene/system-architecture">系统架构</a><a class="tag" href="/zh/gallery/scene/ci-cd">CI/CD 与发布</a><a class="tag" href="/zh/gallery/scene/incident-and-oncall">事故与值班</a><a class="tag" href="/zh/gallery/scene/root-cause">根因分析</a><a class="tag" href="/zh/gallery/scene/roadmap-and-planning">路线图与计划</a><a class="tag" href="/zh/gallery/scene/process-and-approvals">跨团队流程</a><a class="tag" href="/zh/gallery/scene/funnel-and-conversion">漏斗与转化</a><a class="tag" href="/zh/gallery/scene/user-experience">用户体验</a><a class="tag" href="/zh/gallery/scene/metrics-and-trends">指标与趋势</a><a class="tag" href="/zh/gallery/scene/breakdown-and-share">构成与占比</a><a class="tag" href="/zh/gallery/scene/prioritisation">取舍与优先级</a><a class="tag" href="/zh/gallery/scene/profiles-and-scoring">画像与评分</a><a class="tag" href="/zh/gallery/scene/protocol-and-formats">协议与线上格式</a><a class="tag" href="/zh/gallery/scene/grammar-and-syntax">语言的文法</a><a class="tag" href="/zh/gallery/scene/requirements-traceability">需求与追溯</a><a class="tag" href="/zh/gallery/scene/product-scope">产品范围</a><a class="tag" href="/zh/gallery/scene/code-and-structure">代码结构</a><a class="tag" href="/zh/gallery/scene/distributed-systems">分布式系统</a><a class="tag" href="/zh/gallery/scene/data-pipelines">数据流水线与 ETL</a><a class="tag" href="/zh/gallery/scene/git-and-versioning">Git 与分支策略</a><a class="tag" href="/zh/gallery/scene/boards-and-workflow">看板与工作流</a><a class="tag" href="/zh/gallery/scene/strategy-and-decisions">战略与决策</a><a class="tag" href="/zh/gallery/scene/ai-and-agents">AI 与 agent</a><a class="tag" href="/zh/gallery/scene/systems-and-hardware">系统与硬件</a></div>
   </div>
 </nav>
+    <section class="kind-lead">
+  <p class="kind-purpose">谁做什么、什么顺序、哪里分叉。流程里有岔路时的默认选择。</p>
+  <p class="kind-kw"><code>graph</code> <code>flowchart</code></p>
+  <div class="kind-snips">
+    <h2>语法</h2>
+    <div class="kind-snip"><div class="kind-snip-label">基本流程</div><pre class="code">flowchart TD
+  A[开始] --&gt; B{判断}
+  B --&gt;|是| C[做]
+  B --&gt;|否| D[停]</pre></div>
+    <div class="kind-snip"><div class="kind-snip-label">子图(分组)</div><pre class="code">flowchart TD
+  subgraph 服务
+    a[接口] --&gt; b[实现]
+  end
+  c[调用方] --&gt; a</pre></div>
+    <div class="kind-snip"><div class="kind-snip-label">连线样式</div><pre class="code">flowchart LR
+  a[正常] --&gt; b[下一步]
+  a -.-&gt; c[异步]
+  a ==&gt; d[重点]</pre></div>
+    <div class="kind-snip"><div class="kind-snip-label">形状</div><pre class="code">flowchart LR
+  a[方框] --&gt; b(圆角)
+  b --&gt; c{菱形}
+  c --&gt; d[(数据库)]
+  d --&gt; e[[子程序]]</pre></div>
+  </div>
+  <p class="kind-draw"><b>x-cmd/draw</b> — 同一份源码,不同的引擎:draw 按簇摆位、给每条边分配自己的端口让两根线不并成一根、正交绕开交叉,并且源码就写在 URL 里。</p>
+  <p class="kind-docs"><a href="https://mermaid.js.org/syntax/flowchart.html" target="_blank" rel="noopener">Mermaid 官方文档 ↗</a></p>
+</section>
     <div class="gallery-grid" id="gallery"><article class="ex" id="flow-cicd-pipeline">
   <div class="ex-head">
     <h3 class="ex-title">带质量门的 CI/CD 流水线</h3>
@@ -411,7 +446,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">人人都有的那条流水线:构建、测试、卡口、发布 —— 以及卡口不过会怎样。</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">flowchart LR
   commit[&quot;Push to main&quot;] --&gt; build[&quot;Build &amp; unit test&quot;]
@@ -438,7 +473,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">用户点下「登录」之后发生什么 —— 包括大多数图会忘掉的那些分支。</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">flowchart TD
   start([User submits credentials]) --&gt; lookup{&quot;User exists?&quot;}
@@ -465,7 +500,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">子图怎么读:每个框是一个服务边界,箭头跨过去就是在跨服务。</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">flowchart TD
   subgraph client[Client]
@@ -496,7 +531,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">每一次不稳定的对接背后都是这个模式 —— 以及天真重试会让情况更糟的那一段。</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">flowchart LR
   invoke[Call downstream] --&gt; ok{&quot;Succeeded?&quot;}
@@ -521,7 +556,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">一条数据流水线,画得让「数据坏了怎么办」那条分支和主干一样显眼。</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">flowchart TD
   extract[Extract from source DB] --&gt; transform[Transform &amp; dedupe]
@@ -544,7 +579,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">新代码放给谁,以及什么时候停下来。</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">flowchart TD
   deploy[Deploy behind a flag] --&gt; pct{&quot;Percentage?&quot;}
@@ -569,7 +604,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">一个步骤没做对,令牌泄漏就变成账号被接管。</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">flowchart TD
   forgot[User asks for a reset] --&gt; email[Send a one-time link]
@@ -593,7 +628,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">每次发布里,旧的那份还在被发出去的那一段。</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">flowchart LR
   write[Write to storage] --&gt; emit[Emit an invalidation event]
@@ -615,7 +650,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">鉴权、限流、路由 —— 按网关真正的顺序。</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">flowchart TD
   in[Request arrives] --&gt; tls[TLS terminated]

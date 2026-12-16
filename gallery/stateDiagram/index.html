@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>State diagram · Mermaid</title>
+  <title>Mermaid State diagram — 7 examples, syntax and when to use it</title>
   <meta name="description" content="The life cycle of one thing: what states it can be in and what moves it between them. For anything with &quot;pending / active / closed&quot; — orders, tickets, accounts.">
   <link rel="canonical" href="https://mermaid-cookbook.github.io/gallery/stateDiagram">
   <link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/stateDiagram">
@@ -12,7 +12,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="State diagram · Mermaid">
+  <meta property="og:title" content="Mermaid State diagram — 7 examples, syntax and when to use it">
   <meta property="og:description" content="The life cycle of one thing: what states it can be in and what moves it between them. For anything with &quot;pending / active / closed&quot; — orders, tickets, accounts.">
   <meta property="og:url" content="https://mermaid-cookbook.github.io/gallery/stateDiagram">
   <style>/* 站点的共用外壳:配色、栅格、导航、按钮、卡片。
@@ -304,6 +304,13 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   }
   var family = readCookie(PALETTE_KEY) || 'primer';
   pick(family);
+  // 下拉的值要跟 cookie 一致 —— 不然它永远显示第一项
+  function syncSelect() {
+    var sel = document.getElementById('palette');
+    if (sel) sel.value = family;
+  }
+  if (document.body) syncSelect();
+  else document.addEventListener('DOMContentLoaded', syncSelect);
 
   function paintTheme() {
     var btn = document.getElementById('theme-toggle');
@@ -349,6 +356,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   });
 })();
 </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Mermaid State diagram — 7 examples","description":"The practice handbook for Mermaid: 37 diagram types, 115 working examples.","inLanguage":"en","url":"https://mermaid-cookbook.github.io/gallery/stateDiagram","isPartOf":{"@type":"WebSite","name":"The Mermaid Cookbook","url":"https://mermaid-cookbook.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"The Mermaid Cookbook","item":"https://mermaid-cookbook.github.io"},{"@type":"ListItem","position":2,"name":"State diagram","item":"https://mermaid-cookbook.github.io/gallery/stateDiagram"}]}]}</script>
 </head>
 <body>
   <div class="site-header">
@@ -404,6 +412,26 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <div class="nav-tags"><a class="tag" href="/gallery/scene/api-request-flow">How one request travels</a><a class="tag" href="/gallery/scene/auth-and-login">Authentication and sessions</a><a class="tag" href="/gallery/scene/order-lifecycle">Order lifecycle</a><a class="tag" href="/gallery/scene/database-schema">Database schema</a><a class="tag" href="/gallery/scene/system-architecture">System architecture</a><a class="tag" href="/gallery/scene/ci-cd">CI/CD and releases</a><a class="tag" href="/gallery/scene/incident-and-oncall">Incidents and on-call</a><a class="tag" href="/gallery/scene/root-cause">Root cause analysis</a><a class="tag" href="/gallery/scene/roadmap-and-planning">Roadmap and planning</a><a class="tag" href="/gallery/scene/process-and-approvals">Cross-team process</a><a class="tag" href="/gallery/scene/funnel-and-conversion">Funnel and conversion</a><a class="tag" href="/gallery/scene/user-experience">User experience</a><a class="tag" href="/gallery/scene/metrics-and-trends">Metrics and trends</a><a class="tag" href="/gallery/scene/breakdown-and-share">Breakdown and share</a><a class="tag" href="/gallery/scene/prioritisation">Prioritisation and trade-offs</a><a class="tag" href="/gallery/scene/profiles-and-scoring">Profiles and scoring</a><a class="tag" href="/gallery/scene/protocol-and-formats">Protocols and wire formats</a><a class="tag" href="/gallery/scene/grammar-and-syntax">Language grammar</a><a class="tag" href="/gallery/scene/requirements-traceability">Requirements and traceability</a><a class="tag" href="/gallery/scene/product-scope">Product scope</a><a class="tag" href="/gallery/scene/code-and-structure">Code structure</a><a class="tag" href="/gallery/scene/distributed-systems">Distributed systems</a><a class="tag" href="/gallery/scene/data-pipelines">Data pipelines and ETL</a><a class="tag" href="/gallery/scene/git-and-versioning">Git and branching</a><a class="tag" href="/gallery/scene/boards-and-workflow">Boards and workflow</a><a class="tag" href="/gallery/scene/strategy-and-decisions">Strategy and decisions</a><a class="tag" href="/gallery/scene/ai-and-agents">AI and agents</a><a class="tag" href="/gallery/scene/systems-and-hardware">Systems and hardware</a></div>
   </div>
 </nav>
+    <section class="kind-lead">
+  <p class="kind-purpose">The life cycle of one thing: what states it can be in and what moves it between them. For anything with &quot;pending / active / closed&quot; — orders, tickets, accounts.</p>
+  <p class="kind-kw"><code>stateDiagram</code> <code>stateDiagram-v2</code></p>
+  <div class="kind-snips">
+    <h2>Syntax</h2>
+    <div class="kind-snip"><div class="kind-snip-label">基本状态机</div><pre class="code">stateDiagram-v2
+  [*] --&gt; 待处理
+  待处理 --&gt; 进行中 : 开始
+  进行中 --&gt; 已完成 : 结束
+  已完成 --&gt; [*]</pre></div>
+    <div class="kind-snip"><div class="kind-snip-label">组合态</div><pre class="code">stateDiagram-v2
+  state 进行中 {
+    [*] --&gt; 执行
+    执行 --&gt; [*]
+  }
+  待处理 --&gt; 进行中</pre></div>
+  </div>
+  <p class="kind-draw"><b>x-cmd/draw</b> — Same source. draw keeps composite states and turns &lt;&lt;fork&gt;&gt;/&lt;&lt;join&gt;&gt; into plain decisions — a fair trade for a URL you can put in a ticket.</p>
+  <p class="kind-docs"><a href="https://mermaid.js.org/syntax/stateDiagram.html" target="_blank" rel="noopener">Official Mermaid docs ↗</a></p>
+</section>
     <div class="gallery-grid" id="gallery"><article class="ex" id="state-order-lifecycle">
   <div class="ex-head">
     <h3 class="ex-title">Order lifecycle</h3>
@@ -411,7 +439,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Every state an order can be in, and what moves it. The picture to paste into a ticket when someone asks &quot;where is my order&quot;.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">stateDiagram-v2
   [*] --&gt; Created
@@ -437,7 +465,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">A ticket with escalation, reassignment and a &quot;waiting on customer&quot; state that is easy to forget.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">stateDiagram-v2
   [*] --&gt; New
@@ -463,7 +491,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Where a build can be — including flaky, which is the state nobody models but everybody has.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">stateDiagram-v2
   [*] --&gt; Queued
@@ -488,7 +516,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Access token, refresh token, and the window where a user is neither signed in nor signed out.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">stateDiagram-v2
   [*] --&gt; Anonymous
@@ -512,7 +540,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Where a release is right now — including the half-finished states.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">stateDiagram-v2
   [*] --&gt; Building
@@ -538,7 +566,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">The commercial states — and the one that decides whether money arrives.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">stateDiagram-v2
   [*] --&gt; Trialing
@@ -563,7 +591,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Who has it, and what it is waiting for.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">stateDiagram-v2
   [*] --&gt; Draft

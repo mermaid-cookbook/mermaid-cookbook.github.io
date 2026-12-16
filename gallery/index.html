@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Example gallery · Mermaid</title>
+  <title>Example gallery · Mermaid Cookbook</title>
   <meta name="description" content="Every diagram type mermaid has, with real examples — and what each one is for.">
   <link rel="canonical" href="https://mermaid-cookbook.github.io/gallery">
   <link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery">
@@ -12,7 +12,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Example gallery · Mermaid">
+  <meta property="og:title" content="Example gallery · Mermaid Cookbook">
   <meta property="og:description" content="Every diagram type mermaid has, with real examples — and what each one is for.">
   <meta property="og:url" content="https://mermaid-cookbook.github.io/gallery">
   <style>/* 站点的共用外壳:配色、栅格、导航、按钮、卡片。
@@ -304,6 +304,13 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   }
   var family = readCookie(PALETTE_KEY) || 'primer';
   pick(family);
+  // 下拉的值要跟 cookie 一致 —— 不然它永远显示第一项
+  function syncSelect() {
+    var sel = document.getElementById('palette');
+    if (sel) sel.value = family;
+  }
+  if (document.body) syncSelect();
+  else document.addEventListener('DOMContentLoaded', syncSelect);
 
   function paintTheme() {
     var btn = document.getElementById('theme-toggle');
@@ -349,6 +356,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   });
 })();
 </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"The Mermaid Cookbook","description":"The practice handbook for Mermaid: 37 diagram types, 115 working examples.","inLanguage":"en","url":"https://mermaid-cookbook.github.io/gallery","isPartOf":{"@type":"WebSite","name":"The Mermaid Cookbook","url":"https://mermaid-cookbook.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"The Mermaid Cookbook","item":"https://mermaid-cookbook.github.io"}]}]}</script>
 </head>
 <body>
   <div class="site-header">
@@ -404,6 +412,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <div class="nav-tags"><a class="tag" href="/gallery/scene/api-request-flow">How one request travels</a><a class="tag" href="/gallery/scene/auth-and-login">Authentication and sessions</a><a class="tag" href="/gallery/scene/order-lifecycle">Order lifecycle</a><a class="tag" href="/gallery/scene/database-schema">Database schema</a><a class="tag" href="/gallery/scene/system-architecture">System architecture</a><a class="tag" href="/gallery/scene/ci-cd">CI/CD and releases</a><a class="tag" href="/gallery/scene/incident-and-oncall">Incidents and on-call</a><a class="tag" href="/gallery/scene/root-cause">Root cause analysis</a><a class="tag" href="/gallery/scene/roadmap-and-planning">Roadmap and planning</a><a class="tag" href="/gallery/scene/process-and-approvals">Cross-team process</a><a class="tag" href="/gallery/scene/funnel-and-conversion">Funnel and conversion</a><a class="tag" href="/gallery/scene/user-experience">User experience</a><a class="tag" href="/gallery/scene/metrics-and-trends">Metrics and trends</a><a class="tag" href="/gallery/scene/breakdown-and-share">Breakdown and share</a><a class="tag" href="/gallery/scene/prioritisation">Prioritisation and trade-offs</a><a class="tag" href="/gallery/scene/profiles-and-scoring">Profiles and scoring</a><a class="tag" href="/gallery/scene/protocol-and-formats">Protocols and wire formats</a><a class="tag" href="/gallery/scene/grammar-and-syntax">Language grammar</a><a class="tag" href="/gallery/scene/requirements-traceability">Requirements and traceability</a><a class="tag" href="/gallery/scene/product-scope">Product scope</a><a class="tag" href="/gallery/scene/code-and-structure">Code structure</a><a class="tag" href="/gallery/scene/distributed-systems">Distributed systems</a><a class="tag" href="/gallery/scene/data-pipelines">Data pipelines and ETL</a><a class="tag" href="/gallery/scene/git-and-versioning">Git and branching</a><a class="tag" href="/gallery/scene/boards-and-workflow">Boards and workflow</a><a class="tag" href="/gallery/scene/strategy-and-decisions">Strategy and decisions</a><a class="tag" href="/gallery/scene/ai-and-agents">AI and agents</a><a class="tag" href="/gallery/scene/systems-and-hardware">Systems and hardware</a></div>
   </div>
 </nav>
+    
     <div class="gallery-grid" id="gallery"><article class="ex" id="flow-cicd-pipeline">
   <div class="ex-head">
     <h3 class="ex-title">CI/CD pipeline with a quality gate</h3>
@@ -411,7 +420,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">The pipeline everyone has: build, test, gate, deploy — and what happens when the gate fails.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">flowchart LR
   commit[&quot;Push to main&quot;] --&gt; build[&quot;Build &amp; unit test&quot;]
@@ -438,7 +447,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">What happens after the user hits &quot;sign in&quot; — including the paths most diagrams forget.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">flowchart TD
   start([User submits credentials]) --&gt; lookup{&quot;User exists?&quot;}
@@ -465,7 +474,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">How subgraphs read: each box is a service boundary, and the arrows cross between them.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">flowchart TD
   subgraph client[Client]
@@ -496,7 +505,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">The pattern behind every flaky integration — and the part where a naive retry makes things worse.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">flowchart LR
   invoke[Call downstream] --&gt; ok{&quot;Succeeded?&quot;}
@@ -521,7 +530,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">A data pipeline, drawn so that the &quot;what if the data is bad&quot; branch is as visible as the happy path.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">flowchart TD
   extract[Extract from source DB] --&gt; transform[Transform &amp; dedupe]
@@ -544,7 +553,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Identical source, different layout engine. Compare the two renders side by side to see what the layout choice buys.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">flowchart-elk TD
   a[Ingest] --&gt; b[Normalise]
@@ -567,7 +576,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">The flow everyone implements and nobody draws. Six parties, one redirect, two tokens.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">sequenceDiagram
   autonumber
@@ -604,7 +613,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">What actually happens between &quot;GET /users/42&quot; and the bytes on screen — including the parts outside your code.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">sequenceDiagram
   participant C as Client
@@ -636,7 +645,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Two writers, one row, and what the second one has to wait for. The clearest way to explain a deadlock.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">sequenceDiagram
   participant A as Tx A
@@ -668,7 +677,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">What the producer does not wait for, and what happens when the consumer fails.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">sequenceDiagram
   participant P as Producer
@@ -700,7 +709,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Three services, one business operation, and the undo path when the last step fails.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">sequenceDiagram
   participant O as Order service
@@ -731,7 +740,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Every state an order can be in, and what moves it. The picture to paste into a ticket when someone asks &quot;where is my order&quot;.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">stateDiagram-v2
   [*] --&gt; Created
@@ -757,7 +766,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">A ticket with escalation, reassignment and a &quot;waiting on customer&quot; state that is easy to forget.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">stateDiagram-v2
   [*] --&gt; New
@@ -783,7 +792,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Where a build can be — including flaky, which is the state nobody models but everybody has.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">stateDiagram-v2
   [*] --&gt; Queued
@@ -808,7 +817,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Access token, refresh token, and the window where a user is neither signed in nor signed out.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">stateDiagram-v2
   [*] --&gt; Anonymous
@@ -832,7 +841,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">The zoom level to start at: one box for your system, boxes for everything around it.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">C4Context
   title System Context for E-commerce
@@ -859,7 +868,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Zoom in one level: which processes and stores make up the system, and what talks to what.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">C4Container
   title Container view for E-commerce
@@ -896,7 +905,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Which nodes, which regions, which data stores — the picture for an on-call handover.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">C4Deployment
   title Deployment view for E-commerce
@@ -933,7 +942,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">The architecture diagram type mermaid added most recently: groups, service icons, and edges between them.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">architecture-beta
   group api(cloud)[Edge &amp; API]
@@ -967,7 +976,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Blocks in a row with the signal flowing left to right — a system block diagram.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">block-beta
   columns 1
@@ -984,7 +993,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">When the layers are the point: columns give each layer its own column, so the vertical flow is obvious.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">block-beta
   columns 1
@@ -1002,7 +1011,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">The classic use: a wire format, field by field, with the bit ranges.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">packet-beta
   title &quot;TCP Header&quot;
@@ -1035,7 +1044,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Your own protocol: magic bytes, version, length, then a typed payload.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">packet-beta
   title &quot;OrderCreated v1&quot;
@@ -1060,7 +1069,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Actors, the system boundary, and what each actor wants from it.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">usecase-beta
   direction LR
@@ -1093,7 +1102,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">A second system boundary in the same picture — comparing what customers and staff can do.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">usecase-beta
   direction TB
@@ -1129,7 +1138,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Who does what across a whole process. The handoffs between teams are the whole point.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">swimlane-beta LR
   subgraph Employee
@@ -1162,7 +1171,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">A time-critical process split by role — the diagram that belongs in an on-call runbook.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">swimlane-beta TB
   subgraph OnCall
@@ -1202,7 +1211,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Mermaid's newest diagram type: agents, the tools they call, and the decisions they make.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">agentflow TB
   flow reviewer[&quot;Review Agent&quot;]
@@ -1233,7 +1242,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Commands, events and read models as separate lanes — the vocabulary of event-driven design.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">eventmodeling
   tf 01 ui CartUI
@@ -1255,7 +1264,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Work items across columns. Useful in a README when you want to show the shape of the work, not the numbers.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">kanban
   Todo[To do]
@@ -1279,7 +1288,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Incoming issues sorted by urgency rather than by type — the board most support teams actually run.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">kanban
   New[New]
@@ -1302,7 +1311,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Who gets the new code, and when do you stop it.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">flowchart TD
   deploy[Deploy behind a flag] --&gt; pct{&quot;Percentage?&quot;}
@@ -1327,7 +1336,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">The flow where a token leak becomes an account takeover if you skip a step.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">flowchart TD
   forgot[User asks for a reset] --&gt; email[Send a one-time link]
@@ -1351,7 +1360,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">The part of every deployment where the old copy is still being served.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">flowchart LR
   write[Write to storage] --&gt; emit[Emit an invalidation event]
@@ -1373,7 +1382,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Auth, rate limit, routing — in the order the gateway actually does them.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">flowchart TD
   in[Request arrives] --&gt; tls[TLS terminated]
@@ -1399,7 +1408,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">The dance that keeps a session alive without the user noticing.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">sequenceDiagram
   participant App as App
@@ -1424,7 +1433,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Why streaming looks different on the wire: one call, many messages.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">sequenceDiagram
   participant C as Client
@@ -1447,7 +1456,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">The two minutes where nobody can write, and how you keep them from noticing.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">sequenceDiagram
   participant App as App
@@ -1472,7 +1481,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">The same event arriving three times, and how to not charge three times.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">sequenceDiagram
   participant Pay as Payment provider
@@ -1504,7 +1513,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Where a release is right now — including the half-finished states.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">stateDiagram-v2
   [*] --&gt; Building
@@ -1530,7 +1539,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">The commercial states — and the one that decides whether money arrives.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">stateDiagram-v2
   [*] --&gt; Trialing
@@ -1555,7 +1564,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Who has it, and what it is waiting for.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">stateDiagram-v2
   [*] --&gt; Draft
@@ -1578,7 +1587,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Zooming in one level further, into a single deployable unit.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">C4Component
   title Component view for the API service
@@ -1612,7 +1621,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Numbered steps through a real interaction, not the static parts.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">C4Dynamic
   title Dynamic view — placing an order
@@ -1640,7 +1649,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">The stages of a streaming job, in the order the data moves.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">block-beta
   columns 1
@@ -1657,7 +1666,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">The smallest transport header there is — eight bytes, four fields.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">packet-beta
   title &quot;UDP Header&quot;
@@ -1677,7 +1686,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">The money side of the product, with the actor who does each part.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">usecase-beta
   direction LR
@@ -1709,7 +1718,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Who owns which step of shipping — and where the release actually waits.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">swimlane-beta LR
   subgraph Dev
@@ -1741,7 +1750,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Work laid on a calendar, with the tasks that block other tasks written as dependencies.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">gantt
   title Release 2.4
@@ -1767,7 +1776,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">A plan whose audience is a person, not a team — the shape is the message.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">gantt
   title Onboarding — first 30 days
@@ -1793,7 +1802,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">How a migration is cut over in slices, with the cutover itself as a milestone.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">gantt
   title Postgres → Aurora migration
@@ -1821,7 +1830,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">One axis, dated events. The shape of a product's life at a glance.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">timeline
   title The road to 1.0
@@ -1844,7 +1853,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">The format every postmortem uses: when it started, when you noticed, when it ended.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">timeline
   title Checkout latency incident, 14 March 2026
@@ -1868,7 +1877,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Satisfaction per step. The dip is the point — it says exactly where to fix the product.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">journey
   title Signing up for the product
@@ -1895,7 +1904,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">The support experience as the customer sees it — the handover is usually where the score drops.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">journey
   title Getting a refund
@@ -1922,7 +1931,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Who starts when, and which role unblocks the rest.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">gantt
   title Q1 hiring plan
@@ -1946,7 +1955,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Findings have to be closed, not just filed. The order matters.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">gantt
   title Security hardening
@@ -1972,7 +1981,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">The whole life of a service on one axis — the picture that explains a lot of odd code.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">timeline
   title The life of the notifications service
@@ -1995,7 +2004,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Where trust is lost and regained — the score tells you which step to fix first.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">journey
   title Getting a refund
@@ -2019,7 +2028,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">One whole, split into a handful of parts. The classic case where a pie is the right answer.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">pie title Where the traffic comes from
   &quot;Search&quot; : 4200
@@ -2039,7 +2048,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Budget, spent, and what is left — the shape of an SRE conversation.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">pie title Error budget for March
   &quot;Spent on incidents&quot; : 62
@@ -2057,7 +2066,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">The picture that settles the &quot;which language is this repo in&quot; question.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">pie title Lines of code by language
   &quot;TypeScript&quot; : 48210
@@ -2077,7 +2086,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">A number that moves over time. Bars and lines on one axis so you can see both level and trend.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">xychart-beta
     title &quot;p99 latency by hour (ms)&quot;
@@ -2097,7 +2106,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">A trend you would otherwise put in a spreadsheet and paste as an image.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">xychart-beta
     title &quot;New signups per week&quot;
@@ -2116,7 +2125,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Two series on one axis: the gap between them is the whole message.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">xychart-beta
     title &quot;Cloud spend — budget vs actual (k$)&quot;
@@ -2136,7 +2145,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">A profile rather than a ranking. Overlap means &quot;these two teams are alike&quot;.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">radar-beta
   title Team skills
@@ -2157,7 +2166,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">One shape over several axes — where this build is strong and where it is thin.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">radar-beta
   title Build quality
@@ -2178,7 +2187,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Impact against effort. The quadrant labels do the arguing for you.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">quadrantChart
     title Roadmap candidates
@@ -2206,7 +2215,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">A positioning problem: which channels deserve more budget.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">quadrantChart
     title Channels — reach vs conversion
@@ -2233,7 +2242,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Hierarchy and magnitude in one picture — where the bulk of the code actually lives.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">treemap-beta
 &quot;src&quot;
@@ -2257,7 +2266,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Three overlapping criteria and the small region where all three meet.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">venn-beta
   title What makes a good feature
@@ -2280,7 +2289,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Root cause analysis: categories of causes branching into one effect.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">ishikawa-beta
     Slow checkout
@@ -2307,7 +2316,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">The quickest read on where support time actually goes.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">pie title Open tickets by topic
   &quot;How do I…&quot; : 412
@@ -2327,7 +2336,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">One whole, split by who pays. The slide everyone asks for.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">pie title Revenue by segment
   &quot;Enterprise&quot; : 4200000
@@ -2346,7 +2355,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">A number over time, where the trend is the whole point.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">xychart-beta
     title &quot;Deploys per week&quot;
@@ -2366,7 +2375,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Two series on one axis: what you spent, and what you had.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">xychart-beta
     title &quot;Error budget&quot;
@@ -2386,7 +2395,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Four shapes on one frame — the gaps between them are the conversation.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">radar-beta
   title Product area scores
@@ -2409,7 +2418,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Impact against likelihood — the quadrant labels are the decision.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">quadrantChart
     title Risk review
@@ -2435,7 +2444,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Hierarchy and magnitude together — which package is worth unpicking.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">treemap-beta
 &quot;node_modules&quot;
@@ -2460,7 +2469,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Sets of people, and the part that belongs to two teams at once.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">venn-beta
   title Who can do what
@@ -2483,7 +2492,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">One bad outcome, grouped candidate causes.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">ishikawa-beta
     Release failed
@@ -2508,7 +2517,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Tables, keys, and the relationships between them. The picture that goes next to the schema.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">erDiagram
   CUSTOMER ||--o{ ORDER : places
@@ -2567,7 +2576,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Tenants on the row, and every table that hangs off a tenant. The picture that keeps a shared-database design honest.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">erDiagram
   TENANT ||--o{ PROJECT : owns
@@ -2631,7 +2640,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Three concerns, one transaction. Where the foreign keys live tells you where the coupling is.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">erDiagram
   WAREHOUSE ||--o{ STOCK : holds
@@ -2694,7 +2703,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Types, their members, and how they compose. The model you argue about in design review.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">classDiagram
   class Order {
@@ -2750,7 +2759,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Inheritance and interfaces in one picture — the extension point and the contract it must honour.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">classDiagram
   class Plugin {
@@ -2795,7 +2804,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Which requirement a test covers, and which risk it addresses. The picture for a compliance review.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">requirementDiagram
   requirement req_login {
@@ -2843,7 +2852,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">The other direction of the same graph: from a risk back to what addresses it.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">requirementDiagram
   requirement req_ratelimit {
@@ -2887,7 +2896,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Volume flowing between stages, and where it leaks. The shape of the funnel is the message.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">sankey-beta
   Ads,Visited site,1200
@@ -2911,7 +2920,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">The same shape for physical quantities — throughput, budget, heat. Always ask: what is the unit?</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">sankey-beta
   Solar,PV array,1000
@@ -2935,7 +2944,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">The branch strategy of a repository, drawn. The picture to put in the contributing guide.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">gitGraph
   commit id: &quot;initial commit&quot;
@@ -2963,7 +2972,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">How a release line is maintained alongside trunk. Useful when you support several versions.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">gitGraph
   commit id: &quot;v2.3.0&quot;
@@ -2989,7 +2998,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Mermaid's simplest type: a panel that states the version of mermaid doing the drawing.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">info
 showInfo</pre>
@@ -3005,7 +3014,7 @@ showInfo</pre>
   </div>
   <p class="ex-intent">File trees, org charts, taxonomies — a nested structure with no edges to cross.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">treeView-beta
 ├── src/
@@ -3035,7 +3044,7 @@ showInfo</pre>
   </div>
   <p class="ex-intent">Mermaid's own intermediate representation, where every construct is written out. Full control over the shape.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">railroad-beta
 title Expression Grammar
@@ -3072,7 +3081,7 @@ digit = choice(terminal(&quot;0&quot;), terminal(&quot;1&quot;), terminal(&quot;
   </div>
   <p class="ex-intent">The classic use: document a language's syntax so a reader can see it without reading the spec.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">railroad-ebnf-beta
 title &quot;JSON value&quot;
@@ -3101,7 +3110,7 @@ int = digit ;</pre>
   </div>
   <p class="ex-intent">The RFC notation variant. Same picture, different grammar on the left.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">railroad-abnf-beta
 title &quot;URL&quot;
@@ -3125,7 +3134,7 @@ pchar = ALPHA / DIGIT / &quot;-&quot; / &quot;.&quot; / &quot;_&quot; / &quot;~&
   </div>
   <p class="ex-intent">Parsing Expression Grammar: ordered choice, repetition, and lookahead — the notation parsers are actually written in.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">railroad-peg-beta
 title &quot;Config file&quot;
@@ -3154,7 +3163,7 @@ Boolean &lt;- &quot;true&quot; / &quot;false&quot; ;</pre>
   </div>
   <p class="ex-intent">Append-only data and the projections read from it.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">erDiagram
   STREAM ||--o{ EVENT : contains
@@ -3195,7 +3204,7 @@ Boolean &lt;- &quot;true&quot; / &quot;false&quot; ;</pre>
   </div>
   <p class="ex-intent">The content model, with the many-to-many that every publishing site has.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">erDiagram
   AUTHOR ||--o{ ARTICLE : writes
@@ -3243,7 +3252,7 @@ Boolean &lt;- &quot;true&quot; / &quot;false&quot; ;</pre>
   </div>
   <p class="ex-intent">The strategy pattern in the wild: one interface, many rules.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">classDiagram
   class Pricer {
@@ -3289,7 +3298,7 @@ Boolean &lt;- &quot;true&quot; / &quot;false&quot; ;</pre>
   </div>
   <p class="ex-intent">What the auditor asked for, and what satisfies it.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">requirementDiagram
   requirement req_encrypt {
@@ -3336,7 +3345,7 @@ Boolean &lt;- &quot;true&quot; / &quot;false&quot; ;</pre>
   </div>
   <p class="ex-intent">The same shape for physical quantities — always say the unit.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">sankey-beta
   Gas,Boiler,100
@@ -3359,7 +3368,7 @@ Boolean &lt;- &quot;true&quot; / &quot;false&quot; ;</pre>
   </div>
   <p class="ex-intent">The branch dance when a fix cannot wait for the next release.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">gitGraph
   commit id: &quot;v2.3.0&quot;
@@ -3380,7 +3389,7 @@ Boolean &lt;- &quot;true&quot; / &quot;false&quot; ;</pre>
   </div>
   <p class="ex-intent">What a service owns, as a tree — the shape of a catalogue.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">treeView-beta
 ├── platform/
@@ -3406,7 +3415,7 @@ Boolean &lt;- &quot;true&quot; / &quot;false&quot; ;</pre>
   </div>
   <p class="ex-intent">Syntax you can hand to someone who will not read the spec.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">railroad-ebnf-beta
 title &quot;Environment file&quot;
@@ -3433,7 +3442,7 @@ digit = &quot;0&quot; | &quot;1&quot; | &quot;2&quot; | &quot;9&quot; ;</pre>
   </div>
   <p class="ex-intent">The replies of a protocol, as a picture.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">railroad-abnf-beta
 title &quot;SMTP reply&quot;
@@ -3455,7 +3464,7 @@ text = 1*CHAR ;</pre>
   </div>
   <p class="ex-intent">Ordered choice and lookahead — the notation parsers are actually written in.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">railroad-peg-beta
 title &quot;CSS selector&quot;
@@ -3482,7 +3491,7 @@ Pseudo &lt;- &quot;:&quot; Identifier ;</pre>
   </div>
   <p class="ex-intent">One idea branching into everything you know about it. Notes, brainstorms, syllabus maps.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">mindmap
   root((Distributed systems))
@@ -3513,7 +3522,7 @@ Pseudo &lt;- &quot;:&quot; Identifier ;</pre>
   </div>
   <p class="ex-intent">A checklist as a tree — the shape you actually want when you are panicking at 3am.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">mindmap
   root((Alert fired))
@@ -3544,7 +3553,7 @@ Pseudo &lt;- &quot;:&quot; Identifier ;</pre>
   </div>
   <p class="ex-intent">Evolution on one axis, control on the other. Where you sit says what you should do.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">wardley-beta
 title Where we should build
@@ -3579,7 +3588,7 @@ note &quot;Billing is a commodity — buy it&quot; [0.62, 0.85]</pre>
   </div>
   <p class="ex-intent">A decision framework, not a process: known causes get a fix, unclear causes get an experiment.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">cynefin-beta
   title Incident response
@@ -3613,7 +3622,7 @@ note &quot;Billing is a commodity — buy it&quot; [0.62, 0.85]</pre>
   </div>
   <p class="ex-intent">A body of work organised by what you want from it, not by when you read it.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">mindmap
   root((Reading list))
@@ -3638,7 +3647,7 @@ note &quot;Billing is a commodity — buy it&quot; [0.62, 0.85]</pre>
   </div>
   <p class="ex-intent">Evolution against control, with you marked. The argument starts here.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">wardley-beta
 title Where our team sits
@@ -3673,7 +3682,7 @@ note &quot;We own the parts that are evolving fast&quot; [0.45, 0.62]</pre>
   </div>
   <p class="ex-intent">Before you pick a process, work out which context you are in.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">cynefin-beta
   title Choosing a method

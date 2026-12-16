@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pie chart · Mermaid</title>
+  <title>Mermaid Pie chart — 5 examples, syntax and when to use it</title>
   <meta name="description" content="One whole split into parts. Use it when there are few categories and the share is the point.">
   <link rel="canonical" href="https://mermaid-cookbook.github.io/gallery/pie">
   <link rel="alternate" hreflang="en" href="https://mermaid-cookbook.github.io/gallery/pie">
@@ -12,7 +12,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Pie chart · Mermaid">
+  <meta property="og:title" content="Mermaid Pie chart — 5 examples, syntax and when to use it">
   <meta property="og:description" content="One whole split into parts. Use it when there are few categories and the share is the point.">
   <meta property="og:url" content="https://mermaid-cookbook.github.io/gallery/pie">
   <style>/* 站点的共用外壳:配色、栅格、导航、按钮、卡片。
@@ -304,6 +304,13 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   }
   var family = readCookie(PALETTE_KEY) || 'primer';
   pick(family);
+  // 下拉的值要跟 cookie 一致 —— 不然它永远显示第一项
+  function syncSelect() {
+    var sel = document.getElementById('palette');
+    if (sel) sel.value = family;
+  }
+  if (document.body) syncSelect();
+  else document.addEventListener('DOMContentLoaded', syncSelect);
 
   function paintTheme() {
     var btn = document.getElementById('theme-toggle');
@@ -349,6 +356,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   });
 })();
 </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Mermaid Pie chart — 5 examples","description":"The practice handbook for Mermaid: 37 diagram types, 115 working examples.","inLanguage":"en","url":"https://mermaid-cookbook.github.io/gallery/pie","isPartOf":{"@type":"WebSite","name":"The Mermaid Cookbook","url":"https://mermaid-cookbook.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"The Mermaid Cookbook","item":"https://mermaid-cookbook.github.io"},{"@type":"ListItem","position":2,"name":"Pie chart","item":"https://mermaid-cookbook.github.io/gallery/pie"}]}]}</script>
 </head>
 <body>
   <div class="site-header">
@@ -404,6 +412,19 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <div class="nav-tags"><a class="tag" href="/gallery/scene/api-request-flow">How one request travels</a><a class="tag" href="/gallery/scene/auth-and-login">Authentication and sessions</a><a class="tag" href="/gallery/scene/order-lifecycle">Order lifecycle</a><a class="tag" href="/gallery/scene/database-schema">Database schema</a><a class="tag" href="/gallery/scene/system-architecture">System architecture</a><a class="tag" href="/gallery/scene/ci-cd">CI/CD and releases</a><a class="tag" href="/gallery/scene/incident-and-oncall">Incidents and on-call</a><a class="tag" href="/gallery/scene/root-cause">Root cause analysis</a><a class="tag" href="/gallery/scene/roadmap-and-planning">Roadmap and planning</a><a class="tag" href="/gallery/scene/process-and-approvals">Cross-team process</a><a class="tag" href="/gallery/scene/funnel-and-conversion">Funnel and conversion</a><a class="tag" href="/gallery/scene/user-experience">User experience</a><a class="tag" href="/gallery/scene/metrics-and-trends">Metrics and trends</a><a class="tag" href="/gallery/scene/breakdown-and-share">Breakdown and share</a><a class="tag" href="/gallery/scene/prioritisation">Prioritisation and trade-offs</a><a class="tag" href="/gallery/scene/profiles-and-scoring">Profiles and scoring</a><a class="tag" href="/gallery/scene/protocol-and-formats">Protocols and wire formats</a><a class="tag" href="/gallery/scene/grammar-and-syntax">Language grammar</a><a class="tag" href="/gallery/scene/requirements-traceability">Requirements and traceability</a><a class="tag" href="/gallery/scene/product-scope">Product scope</a><a class="tag" href="/gallery/scene/code-and-structure">Code structure</a><a class="tag" href="/gallery/scene/distributed-systems">Distributed systems</a><a class="tag" href="/gallery/scene/data-pipelines">Data pipelines and ETL</a><a class="tag" href="/gallery/scene/git-and-versioning">Git and branching</a><a class="tag" href="/gallery/scene/boards-and-workflow">Boards and workflow</a><a class="tag" href="/gallery/scene/strategy-and-decisions">Strategy and decisions</a><a class="tag" href="/gallery/scene/ai-and-agents">AI and agents</a><a class="tag" href="/gallery/scene/systems-and-hardware">Systems and hardware</a></div>
   </div>
 </nav>
+    <section class="kind-lead">
+  <p class="kind-purpose">One whole split into parts. Use it when there are few categories and the share is the point.</p>
+  <p class="kind-kw"><code>pie</code></p>
+  <div class="kind-snips">
+    <h2>Syntax</h2>
+    <div class="kind-snip"><div class="kind-snip-label">占比</div><pre class="code">pie title 来源
+  &quot;搜索&quot; : 40
+  &quot;直访&quot; : 35
+  &quot;社交&quot; : 25</pre></div>
+  </div>
+  <p class="kind-draw"><b>x-cmd/draw</b> — Same pie; draw folds anything past eight slices into &quot;Other&quot;, and keeps the numbers in the URL so they can be edited later.</p>
+  <p class="kind-docs"><a href="https://mermaid.js.org/syntax/pie.html" target="_blank" rel="noopener">Official Mermaid docs ↗</a></p>
+</section>
     <div class="gallery-grid" id="gallery"><article class="ex" id="pie-traffic-sources">
   <div class="ex-head">
     <h3 class="ex-title">Where the traffic comes from</h3>
@@ -411,7 +432,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">One whole, split into a handful of parts. The classic case where a pie is the right answer.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">pie title Where the traffic comes from
   &quot;Search&quot; : 4200
@@ -431,7 +452,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">Budget, spent, and what is left — the shape of an SRE conversation.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">pie title Error budget for March
   &quot;Spent on incidents&quot; : 62
@@ -449,7 +470,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">The picture that settles the &quot;which language is this repo in&quot; question.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">pie title Lines of code by language
   &quot;TypeScript&quot; : 48210
@@ -469,7 +490,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">The quickest read on where support time actually goes.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">pie title Open tickets by topic
   &quot;How do I…&quot; : 412
@@ -489,7 +510,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   </div>
   <p class="ex-intent">One whole, split by who pays. The slide everyone asks for.</p>
   <div class="ex-diagram"></div>
-  <details class="ex-details">
+  <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">pie title Revenue by segment
   &quot;Enterprise&quot; : 4200000

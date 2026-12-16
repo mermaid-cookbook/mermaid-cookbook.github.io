@@ -291,6 +291,13 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   }
   var family = readCookie(PALETTE_KEY) || 'primer';
   pick(family);
+  // 下拉的值要跟 cookie 一致 —— 不然它永远显示第一项
+  function syncSelect() {
+    var sel = document.getElementById('palette');
+    if (sel) sel.value = family;
+  }
+  if (document.body) syncSelect();
+  else document.addEventListener('DOMContentLoaded', syncSelect);
 
   function paintTheme() {
     var btn = document.getElementById('theme-toggle');
@@ -336,6 +343,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
   });
 })();
 </script>
+  
 </head>
 <body>
   <div class="site-header">
@@ -379,6 +387,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
       </div>
       <div class="gallery-filters"></div>
     </div>
+    
     
     <div class="gallery-grid" id="gallery"><div class="gap-intro">
   <p>这张表不是「谁更强」的比较,而是一张工作清单:哪些需求 mermaid 已经能接住、draw 要换写法、哪些 draw 还得从零做。</p>
