@@ -232,6 +232,204 @@ pre.code {
 
 hr.rule { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
 
+/* ── 样例卡(首页与案例库页共用) ─────────────────────────────────────────── */
+.ex {
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 12px 12px 14px;
+  display: flex; flex-direction: column; gap: 8px;
+  cursor: pointer; text-align: left; font: inherit; color: inherit;
+  transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+}
+.ex-fig {
+  border: 1px solid var(--line); border-radius: 9px; background: var(--panel-2);
+  height: 260px; padding: 12px;
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.ex-fig .ex-diagram { width: 100%; display: flex; align-items: center; justify-content: center; }
+/* 缩略图:整幅缩到框宽里,看得见全貌 —— 想看大的点开面板 */
+.ex-fig svg { width: 100% !important; height: auto !important; max-width: none !important; }
+.fig-err { font-size: 12px; color: #e5534b; margin: 0; }
+.fig-loading { color: var(--faint); font-size: 12px; }
+/* 还没画出来 —— 给个呼吸的样子,别是一个空灰框 */
+.ex-fig .fig-loading { display: block; width: 100%; height: 100%; min-height: 90px;
+  display: grid; place-items: center; color: var(--faint); font-size: 18px;
+  animation: fig-pulse 1.6s ease-in-out infinite; }
+@keyframes fig-pulse { 0%, 100% { opacity: .35 } 50% { opacity: .9 } }
+.ex-foot { display: flex; align-items: center; gap: 8px; justify-content: space-between; }
+.ex-title { font-size: 14.5px; font-weight: 600; margin: 0; line-height: 1.35; }
+.ex-intent { font-size: 12.5px; color: var(--muted); margin: 0; }
+.ex-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.ex:hover { border-color: var(--line-hi); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+.ex[hidden] { display: none; }
+.ex-kind { font-size: 11px; color: var(--faint); white-space: nowrap; }
+.ex-tag {
+  font-size: 11px; color: var(--faint);
+  border: 1px solid var(--line); border-radius: 999px; padding: 0 8px;
+  background: none; cursor: pointer; font-family: inherit;
+}
+.ex-tag:hover { color: var(--ink); border-color: var(--line-hi); }
+
+/* ── 骨架:左栏 + 右内容(首页、案例库页共用) ─────────────────────────── */
+/* 首页的骨架 —— 照 iconbase 的做法:左侧分类导航,右侧搜索驱动的 gallery,
+   点开一项从右边滑出一个面板看细节。 */
+
+.shell { display: grid; grid-template-columns: var(--side-w, 244px) minmax(0, 1fr); }
+body.side-off .shell { grid-template-columns: 0 minmax(0, 1fr); }
+
+.side {
+  position: sticky; top: 60px; align-self: start;
+  height: calc(100vh - 60px); overflow-y: auto;
+  padding: 20px 12px 40px 20px;
+  border-right: 1px solid var(--line);
+  transition: padding .18s ease, opacity .18s ease;
+}
+body.side-off .side { padding: 0; border-right: 0; opacity: 0; pointer-events: none; }
+
+.side-head { font-size: 11px; color: var(--faint); letter-spacing: .1em; padding: 0 8px 10px; }
+.side-list { display: flex; flex-direction: column; gap: 1px; }
+
+.side-group {
+  display: flex; align-items: center; gap: 6px;
+  width: 100%; text-align: left; font: inherit; font-size: 13px;
+  background: none; border: 0; color: var(--ink);
+  padding: 7px 8px; border-radius: 7px; cursor: pointer;
+}
+.side-group:hover { background: var(--panel-2); }
+.side-caret { font-size: 9px; color: var(--faint); transition: transform .16s ease; }
+.side-group[aria-expanded=false] .side-caret { transform: rotate(-90deg); }
+.side-items { display: flex; flex-direction: column; gap: 1px; margin: 2px 0 6px; }
+.side-items.closed { display: none; }
+
+.side-item {
+  display: flex; align-items: center; gap: 8px;
+  width: 100%; text-align: left; font: inherit; font-size: 13px;
+  background: none; border: 0; color: var(--muted);
+  padding: 6px 8px 6px 22px; border-radius: 7px; cursor: pointer;
+  transition: background-color .12s ease, color .12s ease;
+}
+.side-item:hover { background: var(--panel-2); color: var(--ink); }
+.side-item.on { background: var(--accent-soft); color: var(--accent); }
+.side-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.side-count { color: var(--faint); font-size: 11.5px; font-variant-numeric: tabular-nums; margin-left: auto; }
+.side-item.on .side-count { color: var(--accent); opacity: .8; }
+
+/* ── 搜索 ─────────────────────────────────────────────────────────────── */
+.search { position: relative; }
+.search-box {
+  position: relative; display: flex; align-items: center;
+  max-width: 900px; margin: 0 auto;
+}
+.search-box input {
+  width: 100%; height: 64px; font-size: 19px;
+  border-radius: 22px; border: 1px solid var(--line);
+  background: var(--panel); color: var(--ink);
+  padding: 0 130px 0 56px;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.search-box input::placeholder { color: var(--faint); }
+.search-box input:focus {
+  outline: none; border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.search-box input::-webkit-search-cancel-button { display: none; }
+.search-icon { position: absolute; left: 22px; width: 20px; height: 20px; color: var(--faint); pointer-events: none; }
+.search-count {
+  position: absolute; right: 22px;
+  font-size: 13px; color: var(--faint); font-variant-numeric: tabular-nums;
+}
+.search-clear {
+  position: absolute; right: 62px;
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 0; background: var(--panel-2); color: var(--muted);
+  font-size: 16px; line-height: 1; cursor: pointer;
+}
+.search-clear:hover { color: var(--ink); }
+
+/* ── gallery ───────────────────────────────────────────────────────────── */
+.gallery-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 18px; margin-top: 26px; align-items: start;
+}
+
+
+/* ── 右侧面板 ─────────────────────────────────────────────────────────── */
+.scrim {
+  position: fixed; inset: 0; z-index: 45;
+  background: rgba(0,0,0,.55); opacity: 0;
+  transition: opacity .2s ease;
+}
+.scrim.on { opacity: 1; }
+
+.panel {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 50;
+  width: min(760px, 96vw);
+  background: var(--bg); border-left: 1px solid var(--line);
+  transform: translateX(100%);
+  transition: transform .24s cubic-bezier(.2,.7,.3,1);
+  display: flex; flex-direction: column;
+  box-shadow: -18px 0 44px rgba(0,0,0,.4);
+}
+.panel.on { transform: none; }
+.panel-head {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 18px 20px 12px; border-bottom: 1px solid var(--line);
+}
+.panel-head-text { flex: 1; min-width: 0; }
+.panel-title { font-size: 17px; font-weight: 600; margin: 0 0 4px; }
+.panel-sub { font-size: 13px; color: var(--muted); margin: 0; }
+.panel-close {
+  border: 0; background: var(--panel-2); color: var(--muted);
+  width: 30px; height: 30px; border-radius: 8px; font-size: 17px; cursor: pointer; flex: none;
+}
+.panel-close:hover { color: var(--ink); }
+.panel-body { flex: 1; overflow-y: auto; padding: 16px 20px 32px; }
+.panel-fig {
+  border: 1px solid var(--line); border-radius: 10px;
+  background: var(--panel-2); padding: 14px; margin-bottom: 16px;
+  max-height: 520px; overflow: auto; text-align: left;
+}
+/* 原尺寸显示,横向滚动 —— 缩到框里就成一条了 */
+.panel-fig svg { max-width: none; height: auto; display: block; }
+.panel-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+.panel-src { max-height: 340px; overflow: auto; }   /* 限高就得能滚 —— 不然文字溢出,盖住下面的块 */
+
+@media (max-width: 900px) {
+  .shell { grid-template-columns: 1fr; }
+  .side { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  body.side-off .side { display: none; }
+  .search-box input { height: 52px; font-size: 16px; padding: 0 96px 0 46px; border-radius: 18px; }
+  .search-icon { left: 17px; width: 17px; height: 17px; }
+  .gallery-grid { grid-template-columns: 1fr; }
+}
+
+.empty-note { color: var(--muted); text-align: center; padding: 48px 0; }
+
+.src-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11px;color:var(--faint);letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px}
+.panel-kind{margin-left:auto;font-size:11px;color:var(--faint);font-family:var(--mono)}
+
+.panel-related{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+.rel-block{margin-bottom:16px}
+.rel-head{font-size:11px;color:var(--faint);letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px}
+.rel-angles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.rel-angle{margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
+.rel-angle-label{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.rel-angle-img{border:1px solid var(--line);border-radius:9px;background:var(--panel-2);padding:8px;height:170px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.rel-angle-img img{max-width:100%;max-height:100%;object-fit:contain}
+.rel-angle figcaption{font-size:11.5px;color:var(--faint);line-height:1.4}
+.rel-engine{font-size:10px;font-family:var(--mono);color:var(--faint);border:1px solid var(--line);border-radius:5px;padding:0 5px}
+.rel-engine.draw{color:var(--draw);border-color:var(--draw)}
+.rel-engine.echarts{color:var(--accent);border-color:var(--accent)}
+.rel-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.rel-card{display:flex;flex-direction:column;gap:3px;text-align:left;font:inherit;color:var(--ink);
+  background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:8px 10px;cursor:pointer;
+  transition:border-color .13s ease,background-color .13s ease}
+.rel-card:hover{border-color:var(--accent);background:var(--accent-soft)}
+.rel-card-title{font-size:12.5px;line-height:1.35}
+.rel-card-kind{font-size:10.5px;color:var(--faint);font-family:var(--mono)}
+
+/* 只给读屏与爬虫看的标题 */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
 
 .gallery-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:34px 0 18px}
 .gallery-filters{display:flex;gap:8px}
@@ -263,8 +461,11 @@ hr.rule { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
 .kind-purpose{font-size:15.5px;color:var(--ink);margin:0 0 12px;max-width:70ch}
 .kind-kw{margin:0 0 4px}
 .kind-kw code{font-family:var(--mono);font-size:12px;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:1px 7px;margin-right:6px}
-.kind-snips{margin:20px 0 6px}
-.kind-snips h2{font-size:12px;color:var(--faint);font-weight:600;letter-spacing:.05em;text-transform:uppercase;margin:0 0 12px}
+.kind-snips{margin:18px 0 4px;border-top:1px solid var(--line);padding-top:12px}
+.kind-snips summary{font-size:12px;color:var(--faint);font-weight:600;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;list-style:none}
+.kind-snips summary::-webkit-details-marker{display:none}
+.kind-snips summary::before{content:'▸ ';color:var(--faint)}
+.kind-snips[open] summary::before{content:'▾ '}
 .kind-snip{margin-bottom:14px}
 .kind-snip-label{font-size:12px;color:var(--muted);margin-bottom:6px}
 .kind-draw{font-size:13px;color:var(--muted);margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line)}
@@ -418,34 +619,251 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
 </div>
 </header>
 </div>
-  <main class="wrap gallery-page">
-    <div class="gallery-head">
-      <div>
-        <h1 class="sec">案例库</h1>
-        <p class="sec-sub">mermaid 的每一种图,配真实的例子 —— 以及每一种是用来讲什么的。</p>
-      </div>
-      <div class="gallery-filters"></div>
-    </div>
-    
-    <nav class="gallery-nav">
-  <div class="nav-group">
-    <div class="nav-group-title">全部</div>
-    <div class="nav-tags"><a class="tag on" href="/zh/gallery">所有样例</a>
-    <a class="tag" href="/zh/gallery/contrast">深度场景对照</a></div>
-  </div>
-  <div class="nav-group"><div class="nav-group-title">数据与比较</div><div class="nav-tags"><a class="tag" href="/zh/gallery/pie">饼图 <span class="tag-n">5</span></a><a class="tag" href="/zh/gallery/xychart">XY 图 <span class="tag-n">5</span></a><a class="tag" href="/zh/gallery/radar">雷达图 <span class="tag-n">3</span></a><a class="tag" href="/zh/gallery/quadrantChart">四象限图 <span class="tag-n">3</span></a><a class="tag" href="/zh/gallery/treemap">矩形树图 <span class="tag-n">2</span></a><a class="tag" href="/zh/gallery/venn">韦恩图 <span class="tag-n">2</span></a><a class="tag" href="/zh/gallery/ishikawa">鱼骨图 <span class="tag-n">2</span></a></div></div><div class="nav-group"><div class="nav-group-title">关系与依赖</div><div class="nav-tags"><a class="tag" href="/zh/gallery/er">ER 图 <span class="tag-n">5</span></a><a class="tag" href="/zh/gallery/classDiagram">类图 <span class="tag-n">3</span></a><a class="tag" href="/zh/gallery/requirement">需求图 <span class="tag-n">3</span></a><a class="tag" href="/zh/gallery/sankey">桑基图 <span class="tag-n">3</span></a><a class="tag" href="/zh/gallery/gitGraph">Git 分支图 <span class="tag-n">3</span></a><a class="tag" href="/zh/gallery/info">信息图 <span class="tag-n">1</span></a><a class="tag" href="/zh/gallery/treeView">树视图 <span class="tag-n">2</span></a><a class="tag" href="/zh/gallery/railroad">铁路图 <span class="tag-n">1</span></a><a class="tag" href="/zh/gallery/railroadEbnf">铁路图(EBNF) <span class="tag-n">2</span></a><a class="tag" href="/zh/gallery/railroadAbnf">铁路图(ABNF) <span class="tag-n">2</span></a><a class="tag" href="/zh/gallery/railroadPeg">铁路图(PEG) <span class="tag-n">2</span></a></div></div><div class="nav-group"><div class="nav-group-title">流程与结构</div><div class="nav-tags"><a class="tag" href="/zh/gallery/flowchart-v2">流程图 <span class="tag-n">9</span></a><a class="tag" href="/zh/gallery/flowchart-elk">流程图(ELK 布局) <span class="tag-n">1</span></a><a class="tag" href="/zh/gallery/sequence">时序图 <span class="tag-n">9</span></a><a class="tag" href="/zh/gallery/stateDiagram">状态图 <span class="tag-n">7</span></a><a class="tag" href="/zh/gallery/c4">C4 图 <span class="tag-n">5</span></a><a class="tag" href="/zh/gallery/architecture">架构图(beta) <span class="tag-n">1</span></a><a class="tag" href="/zh/gallery/block">块图 <span class="tag-n">3</span></a><a class="tag" href="/zh/gallery/packet">数据包图 <span class="tag-n">3</span></a><a class="tag" href="/zh/gallery/usecase">用例图 <span class="tag-n">3</span></a><a class="tag" href="/zh/gallery/swimlane">泳道图 <span class="tag-n">3</span></a><a class="tag" href="/zh/gallery/agentflow">Agent 流程 <span class="tag-n">1</span></a><a class="tag" href="/zh/gallery/eventmodeling">事件建模 <span class="tag-n">1</span></a><a class="tag" href="/zh/gallery/kanban">看板图 <span class="tag-n">2</span></a></div></div><div class="nav-group"><div class="nav-group-title">时间与节奏</div><div class="nav-tags"><a class="tag" href="/zh/gallery/gantt">甘特图 <span class="tag-n">5</span></a><a class="tag" href="/zh/gallery/timeline">时间线 <span class="tag-n">3</span></a><a class="tag" href="/zh/gallery/journey">用户旅程 <span class="tag-n">3</span></a></div></div><div class="nav-group"><div class="nav-group-title">思考与表达</div><div class="nav-tags"><a class="tag" href="/zh/gallery/mindmap">思维导图 <span class="tag-n">3</span></a><a class="tag" href="/zh/gallery/wardley">沃德利地图 <span class="tag-n">2</span></a><a class="tag" href="/zh/gallery/cynefin">Cynefin 框架 <span class="tag-n">2</span></a></div></div>
-  <div class="nav-group">
-    <div class="nav-group-title">按需求找</div>
-    <div class="nav-tags"><a class="tag" href="/zh/gallery/scene/api-request-flow">一次请求怎么走完</a><a class="tag" href="/zh/gallery/scene/auth-and-login">认证与会话</a><a class="tag" href="/zh/gallery/scene/order-lifecycle">订单的生命周期</a><a class="tag" href="/zh/gallery/scene/database-schema">数据库表结构</a><a class="tag" href="/zh/gallery/scene/system-architecture">系统架构</a><a class="tag" href="/zh/gallery/scene/ci-cd">CI/CD 与发布</a><a class="tag" href="/zh/gallery/scene/incident-and-oncall">事故与值班</a><a class="tag" href="/zh/gallery/scene/root-cause">根因分析</a><a class="tag" href="/zh/gallery/scene/roadmap-and-planning">路线图与计划</a><a class="tag" href="/zh/gallery/scene/process-and-approvals">跨团队流程</a><a class="tag" href="/zh/gallery/scene/funnel-and-conversion">漏斗与转化</a><a class="tag" href="/zh/gallery/scene/user-experience">用户体验</a><a class="tag" href="/zh/gallery/scene/metrics-and-trends">指标与趋势</a><a class="tag" href="/zh/gallery/scene/breakdown-and-share">构成与占比</a><a class="tag" href="/zh/gallery/scene/prioritisation">取舍与优先级</a><a class="tag" href="/zh/gallery/scene/profiles-and-scoring">画像与评分</a><a class="tag" href="/zh/gallery/scene/protocol-and-formats">协议与线上格式</a><a class="tag" href="/zh/gallery/scene/grammar-and-syntax">语言的文法</a><a class="tag" href="/zh/gallery/scene/requirements-traceability">需求与追溯</a><a class="tag" href="/zh/gallery/scene/product-scope">产品范围</a><a class="tag" href="/zh/gallery/scene/code-and-structure">代码结构</a><a class="tag" href="/zh/gallery/scene/distributed-systems">分布式系统</a><a class="tag" href="/zh/gallery/scene/data-pipelines">数据流水线与 ETL</a><a class="tag" href="/zh/gallery/scene/git-and-versioning">Git 与分支策略</a><a class="tag" href="/zh/gallery/scene/boards-and-workflow">看板与工作流</a><a class="tag" href="/zh/gallery/scene/strategy-and-decisions">战略与决策</a><a class="tag" href="/zh/gallery/scene/ai-and-agents">AI 与 agent</a><a class="tag" href="/zh/gallery/scene/systems-and-hardware">系统与硬件</a></div>
-  </div>
-</nav>
-    <div class="gallery-grid" id="gallery"><article class="ex" id="flow-cicd-pipeline">
+  <div class="shell">
+    <aside class="side" id="side">
+      <div class="side-head">分类</div>
+      <nav id="filters" class="side-list"><button type="button" class="side-item on" data-diagram="">
+    <span class="side-label">全部</span>
+    <span class="side-count">115</span>
+  </button>
+<button type="button" class="side-group" aria-expanded="true">
+  <span class="side-caret">▾</span>
+  <span class="side-label">数据与比较</span>
+</button>
+<div class="side-items"><button type="button" class="side-item" data-diagram="pie">
+      <span class="side-label">饼图</span>
+      <span class="side-count">5</span>
+    </button><button type="button" class="side-item" data-diagram="xychart">
+      <span class="side-label">XY 图</span>
+      <span class="side-count">5</span>
+    </button><button type="button" class="side-item" data-diagram="radar">
+      <span class="side-label">雷达图</span>
+      <span class="side-count">3</span>
+    </button><button type="button" class="side-item" data-diagram="quadrantChart">
+      <span class="side-label">四象限图</span>
+      <span class="side-count">3</span>
+    </button><button type="button" class="side-item" data-diagram="treemap">
+      <span class="side-label">矩形树图</span>
+      <span class="side-count">2</span>
+    </button><button type="button" class="side-item" data-diagram="venn">
+      <span class="side-label">韦恩图</span>
+      <span class="side-count">2</span>
+    </button><button type="button" class="side-item" data-diagram="ishikawa">
+      <span class="side-label">鱼骨图</span>
+      <span class="side-count">2</span>
+    </button></div><button type="button" class="side-group" aria-expanded="false">
+  <span class="side-caret">▾</span>
+  <span class="side-label">关系与依赖</span>
+</button>
+<div class="side-items closed"><button type="button" class="side-item" data-diagram="er">
+      <span class="side-label">ER 图</span>
+      <span class="side-count">5</span>
+    </button><button type="button" class="side-item" data-diagram="classDiagram">
+      <span class="side-label">类图</span>
+      <span class="side-count">3</span>
+    </button><button type="button" class="side-item" data-diagram="requirement">
+      <span class="side-label">需求图</span>
+      <span class="side-count">3</span>
+    </button><button type="button" class="side-item" data-diagram="sankey">
+      <span class="side-label">桑基图</span>
+      <span class="side-count">3</span>
+    </button><button type="button" class="side-item" data-diagram="gitGraph">
+      <span class="side-label">Git 分支图</span>
+      <span class="side-count">3</span>
+    </button><button type="button" class="side-item" data-diagram="info">
+      <span class="side-label">信息图</span>
+      <span class="side-count">1</span>
+    </button><button type="button" class="side-item" data-diagram="treeView">
+      <span class="side-label">树视图</span>
+      <span class="side-count">2</span>
+    </button><button type="button" class="side-item" data-diagram="railroad">
+      <span class="side-label">铁路图</span>
+      <span class="side-count">1</span>
+    </button><button type="button" class="side-item" data-diagram="railroadEbnf">
+      <span class="side-label">铁路图(EBNF)</span>
+      <span class="side-count">2</span>
+    </button><button type="button" class="side-item" data-diagram="railroadAbnf">
+      <span class="side-label">铁路图(ABNF)</span>
+      <span class="side-count">2</span>
+    </button><button type="button" class="side-item" data-diagram="railroadPeg">
+      <span class="side-label">铁路图(PEG)</span>
+      <span class="side-count">2</span>
+    </button></div><button type="button" class="side-group" aria-expanded="false">
+  <span class="side-caret">▾</span>
+  <span class="side-label">流程与结构</span>
+</button>
+<div class="side-items closed"><button type="button" class="side-item" data-diagram="flowchart-v2">
+      <span class="side-label">流程图</span>
+      <span class="side-count">9</span>
+    </button><button type="button" class="side-item" data-diagram="flowchart-elk">
+      <span class="side-label">流程图(ELK 布局)</span>
+      <span class="side-count">1</span>
+    </button><button type="button" class="side-item" data-diagram="sequence">
+      <span class="side-label">时序图</span>
+      <span class="side-count">9</span>
+    </button><button type="button" class="side-item" data-diagram="stateDiagram">
+      <span class="side-label">状态图</span>
+      <span class="side-count">7</span>
+    </button><button type="button" class="side-item" data-diagram="c4">
+      <span class="side-label">C4 图</span>
+      <span class="side-count">5</span>
+    </button><button type="button" class="side-item" data-diagram="architecture">
+      <span class="side-label">架构图(beta)</span>
+      <span class="side-count">1</span>
+    </button><button type="button" class="side-item" data-diagram="block">
+      <span class="side-label">块图</span>
+      <span class="side-count">3</span>
+    </button><button type="button" class="side-item" data-diagram="packet">
+      <span class="side-label">数据包图</span>
+      <span class="side-count">3</span>
+    </button><button type="button" class="side-item" data-diagram="usecase">
+      <span class="side-label">用例图</span>
+      <span class="side-count">3</span>
+    </button><button type="button" class="side-item" data-diagram="swimlane">
+      <span class="side-label">泳道图</span>
+      <span class="side-count">3</span>
+    </button><button type="button" class="side-item" data-diagram="agentflow">
+      <span class="side-label">Agent 流程</span>
+      <span class="side-count">1</span>
+    </button><button type="button" class="side-item" data-diagram="eventmodeling">
+      <span class="side-label">事件建模</span>
+      <span class="side-count">1</span>
+    </button><button type="button" class="side-item" data-diagram="kanban">
+      <span class="side-label">看板图</span>
+      <span class="side-count">2</span>
+    </button></div><button type="button" class="side-group" aria-expanded="false">
+  <span class="side-caret">▾</span>
+  <span class="side-label">时间与节奏</span>
+</button>
+<div class="side-items closed"><button type="button" class="side-item" data-diagram="gantt">
+      <span class="side-label">甘特图</span>
+      <span class="side-count">5</span>
+    </button><button type="button" class="side-item" data-diagram="timeline">
+      <span class="side-label">时间线</span>
+      <span class="side-count">3</span>
+    </button><button type="button" class="side-item" data-diagram="journey">
+      <span class="side-label">用户旅程</span>
+      <span class="side-count">3</span>
+    </button></div><button type="button" class="side-group" aria-expanded="false">
+  <span class="side-caret">▾</span>
+  <span class="side-label">思考与表达</span>
+</button>
+<div class="side-items closed"><button type="button" class="side-item" data-diagram="mindmap">
+      <span class="side-label">思维导图</span>
+      <span class="side-count">3</span>
+    </button><button type="button" class="side-item" data-diagram="wardley">
+      <span class="side-label">沃德利地图</span>
+      <span class="side-count">2</span>
+    </button><button type="button" class="side-item" data-diagram="cynefin">
+      <span class="side-label">Cynefin 框架</span>
+      <span class="side-count">2</span>
+    </button></div>
+<button type="button" class="side-group" aria-expanded="false">
+  <span class="side-caret">▾</span>
+  <span class="side-label">按需求</span>
+</button>
+<div class="side-items closed"><button type="button" class="side-item" data-scene="api-request-flow">
+      <span class="side-label">一次请求怎么走完</span>
+      <span class="side-count">4</span>
+    </button><button type="button" class="side-item" data-scene="auth-and-login">
+      <span class="side-label">认证与会话</span>
+      <span class="side-count">5</span>
+    </button><button type="button" class="side-item" data-scene="order-lifecycle">
+      <span class="side-label">订单的生命周期</span>
+      <span class="side-count">2</span>
+    </button><button type="button" class="side-item" data-scene="database-schema">
+      <span class="side-label">数据库表结构</span>
+      <span class="side-count">5</span>
+    </button><button type="button" class="side-item" data-scene="system-architecture">
+      <span class="side-label">系统架构</span>
+      <span class="side-count">6</span>
+    </button><button type="button" class="side-item" data-scene="ci-cd">
+      <span class="side-label">CI/CD 与发布</span>
+      <span class="side-count">4</span>
+    </button><button type="button" class="side-item" data-scene="incident-and-oncall">
+      <span class="side-label">事故与值班</span>
+      <span class="side-count">5</span>
+    </button><button type="button" class="side-item" data-scene="root-cause">
+      <span class="side-label">根因分析</span>
+      <span class="side-count">2</span>
+    </button><button type="button" class="side-item" data-scene="roadmap-and-planning">
+      <span class="side-label">路线图与计划</span>
+      <span class="side-count">4</span>
+    </button><button type="button" class="side-item" data-scene="process-and-approvals">
+      <span class="side-label">跨团队流程</span>
+      <span class="side-count">3</span>
+    </button><button type="button" class="side-item" data-scene="funnel-and-conversion">
+      <span class="side-label">漏斗与转化</span>
+      <span class="side-count">3</span>
+    </button><button type="button" class="side-item" data-scene="user-experience">
+      <span class="side-label">用户体验</span>
+      <span class="side-count">4</span>
+    </button><button type="button" class="side-item" data-scene="metrics-and-trends">
+      <span class="side-label">指标与趋势</span>
+      <span class="side-count">5</span>
+    </button><button type="button" class="side-item" data-scene="breakdown-and-share">
+      <span class="side-label">构成与占比</span>
+      <span class="side-count">4</span>
+    </button><button type="button" class="side-item" data-scene="prioritisation">
+      <span class="side-label">取舍与优先级</span>
+      <span class="side-count">3</span>
+    </button><button type="button" class="side-item" data-scene="profiles-and-scoring">
+      <span class="side-label">画像与评分</span>
+      <span class="side-count">3</span>
+    </button><button type="button" class="side-item" data-scene="protocol-and-formats">
+      <span class="side-label">协议与线上格式</span>
+      <span class="side-count">4</span>
+    </button><button type="button" class="side-item" data-scene="grammar-and-syntax">
+      <span class="side-label">语言的文法</span>
+      <span class="side-count">7</span>
+    </button><button type="button" class="side-item" data-scene="requirements-traceability">
+      <span class="side-label">需求与追溯</span>
+      <span class="side-count">4</span>
+    </button><button type="button" class="side-item" data-scene="product-scope">
+      <span class="side-label">产品范围</span>
+      <span class="side-count">4</span>
+    </button><button type="button" class="side-item" data-scene="code-and-structure">
+      <span class="side-label">代码结构</span>
+      <span class="side-count">5</span>
+    </button><button type="button" class="side-item" data-scene="distributed-systems">
+      <span class="side-label">分布式系统</span>
+      <span class="side-count">5</span>
+    </button><button type="button" class="side-item" data-scene="data-pipelines">
+      <span class="side-label">数据流水线与 ETL</span>
+      <span class="side-count">4</span>
+    </button><button type="button" class="side-item" data-scene="git-and-versioning">
+      <span class="side-label">Git 与分支策略</span>
+      <span class="side-count">3</span>
+    </button><button type="button" class="side-item" data-scene="boards-and-workflow">
+      <span class="side-label">看板与工作流</span>
+      <span class="side-count">3</span>
+    </button><button type="button" class="side-item" data-scene="strategy-and-decisions">
+      <span class="side-label">战略与决策</span>
+      <span class="side-count">5</span>
+    </button><button type="button" class="side-item" data-scene="ai-and-agents">
+      <span class="side-label">AI 与 agent</span>
+      <span class="side-count">2</span>
+    </button><button type="button" class="side-item" data-scene="systems-and-hardware">
+      <span class="side-label">系统与硬件</span>
+      <span class="side-count">3</span>
+    </button></div></nav>
+    </aside>
+    <main id="main">
+      <div class="content">
+        <div class="gallery-head">
+          <div>
+            <h1 class="sec">案例库</h1>
+            <p class="sec-sub">mermaid 的每一种图,配真实的例子 —— 以及每一种是用来讲什么的。</p>
+          </div>
+        </div>
+        
+        <div class="gallery-grid" id="gallery"><article class="ex" id="flow-cicd-pipeline">
   <div class="ex-head">
     <h3 class="ex-title">带质量门的 CI/CD 流水线</h3>
     <span class="ex-kind">流程图</span>
   </div>
   <p class="ex-intent">人人都有的那条流水线:构建、测试、卡口、发布 —— 以及卡口不过会怎样。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">flowchart LR
@@ -472,7 +890,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">流程图</span>
   </div>
   <p class="ex-intent">用户点下「登录」之后发生什么 —— 包括大多数图会忘掉的那些分支。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">flowchart TD
@@ -499,7 +917,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">流程图</span>
   </div>
   <p class="ex-intent">子图怎么读:每个框是一个服务边界,箭头跨过去就是在跨服务。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">flowchart TD
@@ -530,7 +948,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">流程图</span>
   </div>
   <p class="ex-intent">每一次不稳定的对接背后都是这个模式 —— 以及天真重试会让情况更糟的那一段。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">flowchart LR
@@ -555,7 +973,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">流程图</span>
   </div>
   <p class="ex-intent">一条数据流水线,画得让「数据坏了怎么办」那条分支和主干一样显眼。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">flowchart TD
@@ -578,7 +996,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">流程图(ELK 布局)</span>
   </div>
   <p class="ex-intent">源码一模一样,只换了排版引擎。把两张渲染图并排看,就知道布局引擎的选择值在哪。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">flowchart-elk TD
@@ -601,7 +1019,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">时序图</span>
   </div>
   <p class="ex-intent">人人都实现、却没人画的那条流程。六个角色,一次跳转,两个令牌。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">sequenceDiagram
@@ -638,7 +1056,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">时序图</span>
   </div>
   <p class="ex-intent">从「GET /users/42」到屏幕上的字节之间到底发生了什么 —— 包括你代码之外的那部分。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">sequenceDiagram
@@ -670,7 +1088,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">时序图</span>
   </div>
   <p class="ex-intent">两个写者、一行数据,以及第二个要等多久。解释死锁最清楚的方式。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">sequenceDiagram
@@ -702,7 +1120,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">时序图</span>
   </div>
   <p class="ex-intent">生产方没有等待的那部分,以及消费者失败时会发生什么。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">sequenceDiagram
@@ -734,7 +1152,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">时序图</span>
   </div>
   <p class="ex-intent">三个服务、一个业务动作,以及最后一步失败时的回滚路径。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">sequenceDiagram
@@ -765,7 +1183,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">状态图</span>
   </div>
   <p class="ex-intent">订单能处在哪些状态、什么让它迁移。有人问「我订单到哪了」时,贴这张图。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">stateDiagram-v2
@@ -791,7 +1209,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">状态图</span>
   </div>
   <p class="ex-intent">一张带升级、转派,以及一个容易忘掉的「等客户回复」状态的工单。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">stateDiagram-v2
@@ -817,7 +1235,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">状态图</span>
   </div>
   <p class="ex-intent">一次构建能处在哪些状态 —— 包括 flaky,那个谁都不建模、却人人都有的状态。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">stateDiagram-v2
@@ -842,7 +1260,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">状态图</span>
   </div>
   <p class="ex-intent">访问令牌、刷新令牌,以及用户既没登录也没登出的那段时间。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">stateDiagram-v2
@@ -866,7 +1284,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">C4 图</span>
   </div>
   <p class="ex-intent">该从哪个缩放级别开始:你的系统一个框,周围的每个东西一个框。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">C4Context
@@ -893,7 +1311,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">C4 图</span>
   </div>
   <p class="ex-intent">往里缩一级:系统由哪些进程和存储组成,它们之间怎么通信。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">C4Container
@@ -930,7 +1348,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">C4 图</span>
   </div>
   <p class="ex-intent">哪些节点、哪些区域、哪些存储 —— 值班交接时的那张图。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">C4Deployment
@@ -967,7 +1385,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">架构图(beta)</span>
   </div>
   <p class="ex-intent">mermaid 最新加的架构图类型:分组、服务图标,以及组间的连线。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">architecture-beta
@@ -1001,7 +1419,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">块图</span>
   </div>
   <p class="ex-intent">一排方块,信号从左流到右 —— 就是系统框图。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">block-beta
@@ -1018,7 +1436,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">块图</span>
   </div>
   <p class="ex-intent">当「分层」本身就是要讲的事:每层一列,纵向的调用关系一眼就清楚。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">block-beta
@@ -1036,7 +1454,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">数据包图</span>
   </div>
   <p class="ex-intent">经典用法:线上格式,一个字段一个字段,标着比特区间。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">packet-beta
@@ -1069,7 +1487,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">数据包图</span>
   </div>
   <p class="ex-intent">你自己的协议:魔数、版本、长度,然后是带类型的载荷。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">packet-beta
@@ -1094,7 +1512,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">用例图</span>
   </div>
   <p class="ex-intent">参与者、系统边界,以及每个参与者想从系统里得到什么。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">usecase-beta
@@ -1127,7 +1545,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">用例图</span>
   </div>
   <p class="ex-intent">同一张图里两个系统边界 —— 对比客户和员工各自能做什么。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">usecase-beta
@@ -1163,7 +1581,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">泳道图</span>
   </div>
   <p class="ex-intent">整条流程里谁做哪一段。团队之间的交接就是重点。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">swimlane-beta LR
@@ -1196,7 +1614,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">泳道图</span>
   </div>
   <p class="ex-intent">按角色分开的时间敏感流程 —— 这张图该放进值班手册。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">swimlane-beta TB
@@ -1236,7 +1654,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">Agent 流程</span>
   </div>
   <p class="ex-intent">mermaid 最新的图种:agent、它调的工具,以及它做的判断。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">agentflow TB
@@ -1267,7 +1685,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">事件建模</span>
   </div>
   <p class="ex-intent">命令、事件、读模型各占一格 —— 事件驱动设计的那套词。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">eventmodeling
@@ -1289,7 +1707,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">看板图</span>
   </div>
   <p class="ex-intent">工作项跨列分布。想在工作看板 README 里展示工作的形状、而不是数字的时候用它。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">kanban
@@ -1313,7 +1731,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">看板图</span>
   </div>
   <p class="ex-intent">按紧急度而不是按类型排的来件 —— 大多数支持团队真正在跑的那块板。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">kanban
@@ -1336,7 +1754,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">流程图</span>
   </div>
   <p class="ex-intent">新代码放给谁,以及什么时候停下来。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">flowchart TD
@@ -1361,7 +1779,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">流程图</span>
   </div>
   <p class="ex-intent">一个步骤没做对,令牌泄漏就变成账号被接管。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">flowchart TD
@@ -1385,7 +1803,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">流程图</span>
   </div>
   <p class="ex-intent">每次发布里,旧的那份还在被发出去的那一段。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">flowchart LR
@@ -1407,7 +1825,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">流程图</span>
   </div>
   <p class="ex-intent">鉴权、限流、路由 —— 按网关真正的顺序。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">flowchart TD
@@ -1433,7 +1851,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">时序图</span>
   </div>
   <p class="ex-intent">让会话不断掉、用户又毫无察觉的那套动作。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">sequenceDiagram
@@ -1458,7 +1876,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">时序图</span>
   </div>
   <p class="ex-intent">流式在网络上为什么不一样:一次调用,多条消息。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">sequenceDiagram
@@ -1481,7 +1899,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">时序图</span>
   </div>
   <p class="ex-intent">那两分钟没人能写,以及怎么让人察觉不到。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">sequenceDiagram
@@ -1506,7 +1924,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">时序图</span>
   </div>
   <p class="ex-intent">同一个事件来三次,怎么不扣三次钱。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">sequenceDiagram
@@ -1538,7 +1956,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">状态图</span>
   </div>
   <p class="ex-intent">一个发布现在到哪了 —— 包括那些「一半」的状态。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">stateDiagram-v2
@@ -1564,7 +1982,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">状态图</span>
   </div>
   <p class="ex-intent">商业上的那些状态 —— 以及决定钱到不到账的那一个。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">stateDiagram-v2
@@ -1589,7 +2007,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">状态图</span>
   </div>
   <p class="ex-intent">它在谁手上,在等什么。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">stateDiagram-v2
@@ -1612,7 +2030,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">C4 图</span>
   </div>
   <p class="ex-intent">再往里缩一级,进到一个可部署单元的内部。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">C4Component
@@ -1646,7 +2064,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">C4 图</span>
   </div>
   <p class="ex-intent">一个真实交互的编号步骤,而不是系统的静态组成。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">C4Dynamic
@@ -1674,7 +2092,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">块图</span>
   </div>
   <p class="ex-intent">一个流式作业的各个阶段,按数据流动的顺序。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">block-beta
@@ -1691,7 +2109,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">数据包图</span>
   </div>
   <p class="ex-intent">最小的传输层头部 —— 八个字节,四个字段。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">packet-beta
@@ -1711,7 +2129,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">用例图</span>
   </div>
   <p class="ex-intent">产品里跟钱有关的部分,以及每件事由谁来做。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">usecase-beta
@@ -1743,7 +2161,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">泳道图</span>
   </div>
   <p class="ex-intent">发布的每一步归谁 —— 以及它到底在哪儿等着。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">swimlane-beta LR
@@ -1775,7 +2193,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">甘特图</span>
   </div>
   <p class="ex-intent">把工作摊在日历上,并且把「谁卡着谁」写成依赖。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">gantt
@@ -1801,7 +2219,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">甘特图</span>
   </div>
   <p class="ex-intent">一份给「人」看的计划,而不是给团队看的 —— 形状本身就是信息。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">gantt
@@ -1827,7 +2245,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">甘特图</span>
   </div>
   <p class="ex-intent">一次迁移怎么分片切过去,切换本身是一个里程碑。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">gantt
@@ -1855,7 +2273,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">时间线</span>
   </div>
   <p class="ex-intent">一根轴,带日期的事件。一个产品的生命线一眼看到头。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">timeline
@@ -1878,7 +2296,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">时间线</span>
   </div>
   <p class="ex-intent">每份复盘都在用的格式:什么时候开始、什么时候发现、什么时候结束。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">timeline
@@ -1902,7 +2320,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">用户旅程</span>
   </div>
   <p class="ex-intent">每一步的满意度。那个塌下去的地方就是重点 —— 它直接指出该改哪儿。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">journey
@@ -1929,7 +2347,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">用户旅程</span>
   </div>
   <p class="ex-intent">客户眼里的客服体验 —— 分数掉下来通常就掉在转接那一步。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">journey
@@ -1956,7 +2374,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">甘特图</span>
   </div>
   <p class="ex-intent">谁什么时候入职,哪个岗位卡着其他人。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">gantt
@@ -1980,7 +2398,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">甘特图</span>
   </div>
   <p class="ex-intent">漏洞是要关掉的,不只是记一笔。顺序有讲究。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">gantt
@@ -2006,7 +2424,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">时间线</span>
   </div>
   <p class="ex-intent">一个服务的整个生命史放在一根轴上 —— 这张图能解释很多莫名其妙的代码。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">timeline
@@ -2029,7 +2447,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">用户旅程</span>
   </div>
   <p class="ex-intent">信任在哪儿丢的、又在哪儿找回来 —— 分数告诉你先修哪一步。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">journey
@@ -2053,7 +2471,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">饼图</span>
   </div>
   <p class="ex-intent">一个整体分成几份。饼图最该用的那种场景。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">pie title Where the traffic comes from
@@ -2073,7 +2491,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">饼图</span>
   </div>
   <p class="ex-intent">预算、花掉多少、还剩多少 —— SRE 谈话的形状。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">pie title Error budget for March
@@ -2091,7 +2509,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">饼图</span>
   </div>
   <p class="ex-intent">一张图终结「这个仓库到底是什么语言」的问题。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">pie title Lines of code by language
@@ -2111,7 +2529,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">XY 图</span>
   </div>
   <p class="ex-intent">一个随时间变化的数字。柱与线共用一根轴,量级和趋势一起看。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">xychart-beta
@@ -2131,7 +2549,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">XY 图</span>
   </div>
   <p class="ex-intent">一条本来要放进表格、再截图贴出来的趋势线。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">xychart-beta
@@ -2150,7 +2568,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">XY 图</span>
   </div>
   <p class="ex-intent">一根轴上两条系列 —— 它们之间的差就是全部信息。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">xychart-beta
@@ -2170,7 +2588,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">雷达图</span>
   </div>
   <p class="ex-intent">是画像不是排名。两条轮廓重叠意味着「这两个团队差不多」。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">radar-beta
@@ -2191,7 +2609,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">雷达图</span>
   </div>
   <p class="ex-intent">一条轮廓铺在若干轴上 —— 这次构建强在哪、薄在哪。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">radar-beta
@@ -2212,7 +2630,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">四象限图</span>
   </div>
   <p class="ex-intent">影响力对成本。象限里的那几句话替你把架吵完了。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">quadrantChart
@@ -2240,7 +2658,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">四象限图</span>
   </div>
   <p class="ex-intent">一个定位问题:哪些渠道值得加预算。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">quadrantChart
@@ -2267,7 +2685,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">矩形树图</span>
   </div>
   <p class="ex-intent">层级与量级在一张图里 —— 代码到底长在哪儿。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">treemap-beta
@@ -2291,7 +2709,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">韦恩图</span>
   </div>
   <p class="ex-intent">三条交叠的标准,以及三者同时成立的那一小块。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">venn-beta
@@ -2314,7 +2732,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">鱼骨图</span>
   </div>
   <p class="ex-intent">根因分析:原因分门别类,全都指向同一个结果。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">ishikawa-beta
@@ -2341,7 +2759,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">饼图</span>
   </div>
   <p class="ex-intent">支持的时间到底花在哪儿,一眼看出来。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">pie title Open tickets by topic
@@ -2361,7 +2779,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">饼图</span>
   </div>
   <p class="ex-intent">一个整体,按谁付的钱分开。所有人都要的那张幻灯片。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">pie title Revenue by segment
@@ -2380,7 +2798,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">XY 图</span>
   </div>
   <p class="ex-intent">随时间变化的数,趋势本身就是重点。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">xychart-beta
@@ -2400,7 +2818,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">XY 图</span>
   </div>
   <p class="ex-intent">一根轴上两条系列:花掉的,以及本来有的。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">xychart-beta
@@ -2420,7 +2838,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">雷达图</span>
   </div>
   <p class="ex-intent">一个框里四条轮廓 —— 它们之间的差距就是要谈的事。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">radar-beta
@@ -2443,7 +2861,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">四象限图</span>
   </div>
   <p class="ex-intent">影响对可能性 —— 象限里那几句话就是决定。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">quadrantChart
@@ -2469,7 +2887,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">矩形树图</span>
   </div>
   <p class="ex-intent">层级与量级放在一起 —— 哪个包值得先拆。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">treemap-beta
@@ -2494,7 +2912,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">韦恩图</span>
   </div>
   <p class="ex-intent">人的集合,以及同时属于两个团队的那一块。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">venn-beta
@@ -2517,7 +2935,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">鱼骨图</span>
   </div>
   <p class="ex-intent">一个坏结果,按类别分开的候选原因。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">ishikawa-beta
@@ -2542,7 +2960,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">ER 图</span>
   </div>
   <p class="ex-intent">表、主键,以及表之间的关系。放在 schema 旁边的那张图。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">erDiagram
@@ -2601,7 +3019,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">ER 图</span>
   </div>
   <p class="ex-intent">租户在同一张表里,以及每一张挂在租户下的表。让共享库设计保持诚实的那张图。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">erDiagram
@@ -2665,7 +3083,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">ER 图</span>
   </div>
   <p class="ex-intent">三块关注点,一个事务。外键落在哪儿,耦合就在哪儿。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">erDiagram
@@ -2728,7 +3146,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">类图</span>
   </div>
   <p class="ex-intent">类型、成员,以及它们怎么组合。设计评审里争论的那张图。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">classDiagram
@@ -2784,7 +3202,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">类图</span>
   </div>
   <p class="ex-intent">继承与接口在一张图里 —— 扩展点,以及它必须遵守的契约。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">classDiagram
@@ -2829,7 +3247,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">需求图</span>
   </div>
   <p class="ex-intent">哪个测试覆盖了哪个需求、它缓解了哪个风险。合规评审要的那张图。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">requirementDiagram
@@ -2877,7 +3295,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">需求图</span>
   </div>
   <p class="ex-intent">同一张图的另一个方向:从风险回溯到是什么在应对它。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">requirementDiagram
@@ -2921,7 +3339,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">桑基图</span>
   </div>
   <p class="ex-intent">量在各阶段之间流动,以及在哪里漏掉。漏斗的形状就是信息。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">sankey-beta
@@ -2945,7 +3363,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">桑基图</span>
   </div>
   <p class="ex-intent">同样的形状用在物理量上 —— 吞吐量、预算、热量。总要问一句:单位是什么?</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">sankey-beta
@@ -2969,7 +3387,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">Git 分支图</span>
   </div>
   <p class="ex-intent">一个仓库的分支策略,画出来。该放进贡献指南的那张图。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">gitGraph
@@ -2997,7 +3415,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">Git 分支图</span>
   </div>
   <p class="ex-intent">发布线怎么跟主干并行维护。维护多个版本时用得上。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">gitGraph
@@ -3023,7 +3441,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">信息图</span>
   </div>
   <p class="ex-intent">mermaid 最简单的类型:一块说明「正在画图的是哪个版本的 mermaid」的面板。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">info
@@ -3039,7 +3457,7 @@ showInfo</pre>
     <span class="ex-kind">树视图</span>
   </div>
   <p class="ex-intent">文件树、组织架构、分类体系 —— 嵌套结构,没有连线要交叉。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">treeView-beta
@@ -3069,7 +3487,7 @@ showInfo</pre>
     <span class="ex-kind">铁路图</span>
   </div>
   <p class="ex-intent">mermaid 自己的中间表示,每个构造都写出来。形状完全可控。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">railroad-beta
@@ -3106,7 +3524,7 @@ digit = choice(terminal(&quot;0&quot;), terminal(&quot;1&quot;), terminal(&quot;
     <span class="ex-kind">铁路图(EBNF)</span>
   </div>
   <p class="ex-intent">经典用法:把一门语言的语法写清楚,读者不看规范也能懂。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">railroad-ebnf-beta
@@ -3135,7 +3553,7 @@ int = digit ;</pre>
     <span class="ex-kind">铁路图(ABNF)</span>
   </div>
   <p class="ex-intent">RFC 那一套记法。同一张图,左边换一种文法。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">railroad-abnf-beta
@@ -3159,7 +3577,7 @@ pchar = ALPHA / DIGIT / &quot;-&quot; / &quot;.&quot; / &quot;_&quot; / &quot;~&
     <span class="ex-kind">铁路图(PEG)</span>
   </div>
   <p class="ex-intent">PEG:有序选择、重复与前瞻 —— 解析器真正在写的那种记法。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">railroad-peg-beta
@@ -3188,7 +3606,7 @@ Boolean &lt;- &quot;true&quot; / &quot;false&quot; ;</pre>
     <span class="ex-kind">ER 图</span>
   </div>
   <p class="ex-intent">只追加的数据,以及从它读出来的投影。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">erDiagram
@@ -3229,7 +3647,7 @@ Boolean &lt;- &quot;true&quot; / &quot;false&quot; ;</pre>
     <span class="ex-kind">ER 图</span>
   </div>
   <p class="ex-intent">内容模型,以及每个内容站都有的那个多对多。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">erDiagram
@@ -3277,7 +3695,7 @@ Boolean &lt;- &quot;true&quot; / &quot;false&quot; ;</pre>
     <span class="ex-kind">类图</span>
   </div>
   <p class="ex-intent">现实里的策略模式:一个接口,很多条规则。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">classDiagram
@@ -3323,7 +3741,7 @@ Boolean &lt;- &quot;true&quot; / &quot;false&quot; ;</pre>
     <span class="ex-kind">需求图</span>
   </div>
   <p class="ex-intent">审计要的东西,以及拿什么去满足它。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">requirementDiagram
@@ -3370,7 +3788,7 @@ Boolean &lt;- &quot;true&quot; / &quot;false&quot; ;</pre>
     <span class="ex-kind">桑基图</span>
   </div>
   <p class="ex-intent">同样的形状用在物理量上 —— 记得说清单位。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">sankey-beta
@@ -3393,7 +3811,7 @@ Boolean &lt;- &quot;true&quot; / &quot;false&quot; ;</pre>
     <span class="ex-kind">Git 分支图</span>
   </div>
   <p class="ex-intent">等不到下个版本时的分支操作。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">gitGraph
@@ -3414,7 +3832,7 @@ Boolean &lt;- &quot;true&quot; / &quot;false&quot; ;</pre>
     <span class="ex-kind">树视图</span>
   </div>
   <p class="ex-intent">一个服务拥有什么,画成树 —— 目录页的形状。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">treeView-beta
@@ -3440,7 +3858,7 @@ Boolean &lt;- &quot;true&quot; / &quot;false&quot; ;</pre>
     <span class="ex-kind">铁路图(EBNF)</span>
   </div>
   <p class="ex-intent">一份不用读规范就能看懂的语法。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">railroad-ebnf-beta
@@ -3467,7 +3885,7 @@ digit = &quot;0&quot; | &quot;1&quot; | &quot;2&quot; | &quot;9&quot; ;</pre>
     <span class="ex-kind">铁路图(ABNF)</span>
   </div>
   <p class="ex-intent">一个协议的回包,画成图。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">railroad-abnf-beta
@@ -3489,7 +3907,7 @@ text = 1*CHAR ;</pre>
     <span class="ex-kind">铁路图(PEG)</span>
   </div>
   <p class="ex-intent">有序选择与前瞻 —— 解析器真正在写的那种记法。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">railroad-peg-beta
@@ -3516,7 +3934,7 @@ Pseudo &lt;- &quot;:&quot; Identifier ;</pre>
     <span class="ex-kind">思维导图</span>
   </div>
   <p class="ex-intent">一个想法分叉出你关于它知道的一切。笔记、头脑风暴、课程提纲。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">mindmap
@@ -3547,7 +3965,7 @@ Pseudo &lt;- &quot;:&quot; Identifier ;</pre>
     <span class="ex-kind">思维导图</span>
   </div>
   <p class="ex-intent">清单画成一棵树 —— 凌晨三点手忙脚乱时,你真正想要的就是这个形状。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">mindmap
@@ -3578,7 +3996,7 @@ Pseudo &lt;- &quot;:&quot; Identifier ;</pre>
     <span class="ex-kind">沃德利地图</span>
   </div>
   <p class="ex-intent">一根轴是演进,一根轴是控制。你在图上的位置决定了该做什么。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">wardley-beta
@@ -3613,7 +4031,7 @@ note &quot;Billing is a commodity — buy it&quot; [0.62, 0.85]</pre>
     <span class="ex-kind">Cynefin 框架</span>
   </div>
   <p class="ex-intent">是一个决策框架,不是流程:原因明确的套用做法,原因不明的先做实验。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">cynefin-beta
@@ -3647,7 +4065,7 @@ note &quot;Billing is a commodity — buy it&quot; [0.62, 0.85]</pre>
     <span class="ex-kind">思维导图</span>
   </div>
   <p class="ex-intent">一堆书按「你想从它得到什么」组织,而不是按读的顺序。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">mindmap
@@ -3672,7 +4090,7 @@ note &quot;Billing is a commodity — buy it&quot; [0.62, 0.85]</pre>
     <span class="ex-kind">沃德利地图</span>
   </div>
   <p class="ex-intent">演进对控制,把自己标上去。争论从这儿开始。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">wardley-beta
@@ -3707,7 +4125,7 @@ note &quot;We own the parts that are evolving fast&quot; [0.45, 0.62]</pre>
     <span class="ex-kind">Cynefin 框架</span>
   </div>
   <p class="ex-intent">在挑方法之前,先弄清楚你处在哪种情境里。</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>源码</summary>
     <pre class="code ex-src">cynefin-beta
@@ -3736,8 +4154,10 @@ note &quot;We own the parts that are evolving fast&quot; [0.45, 0.62]</pre>
     <a class="tag" href="/zh/gaps">draw 还没有</a>
   </div>
 </article></div>
-    <p class="empty-note" id="empty-note" hidden>这一类还没有例子。</p>
-  </main>
+        <p class="empty-note" id="empty-note" hidden>这一类还没有例子。</p>
+      </div>
+    </main>
+  </div>
   <div class="wrap"><footer class="site-footer"><div class="inner">
 <div class="brand"><span class="product">Mermaid Cookbook</span></div>
 <nav aria-label="Links">

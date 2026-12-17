@@ -232,6 +232,204 @@ pre.code {
 
 hr.rule { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
 
+/* ── 样例卡(首页与案例库页共用) ─────────────────────────────────────────── */
+.ex {
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 12px 12px 14px;
+  display: flex; flex-direction: column; gap: 8px;
+  cursor: pointer; text-align: left; font: inherit; color: inherit;
+  transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+}
+.ex-fig {
+  border: 1px solid var(--line); border-radius: 9px; background: var(--panel-2);
+  height: 260px; padding: 12px;
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.ex-fig .ex-diagram { width: 100%; display: flex; align-items: center; justify-content: center; }
+/* 缩略图:整幅缩到框宽里,看得见全貌 —— 想看大的点开面板 */
+.ex-fig svg { width: 100% !important; height: auto !important; max-width: none !important; }
+.fig-err { font-size: 12px; color: #e5534b; margin: 0; }
+.fig-loading { color: var(--faint); font-size: 12px; }
+/* 还没画出来 —— 给个呼吸的样子,别是一个空灰框 */
+.ex-fig .fig-loading { display: block; width: 100%; height: 100%; min-height: 90px;
+  display: grid; place-items: center; color: var(--faint); font-size: 18px;
+  animation: fig-pulse 1.6s ease-in-out infinite; }
+@keyframes fig-pulse { 0%, 100% { opacity: .35 } 50% { opacity: .9 } }
+.ex-foot { display: flex; align-items: center; gap: 8px; justify-content: space-between; }
+.ex-title { font-size: 14.5px; font-weight: 600; margin: 0; line-height: 1.35; }
+.ex-intent { font-size: 12.5px; color: var(--muted); margin: 0; }
+.ex-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.ex:hover { border-color: var(--line-hi); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+.ex[hidden] { display: none; }
+.ex-kind { font-size: 11px; color: var(--faint); white-space: nowrap; }
+.ex-tag {
+  font-size: 11px; color: var(--faint);
+  border: 1px solid var(--line); border-radius: 999px; padding: 0 8px;
+  background: none; cursor: pointer; font-family: inherit;
+}
+.ex-tag:hover { color: var(--ink); border-color: var(--line-hi); }
+
+/* ── 骨架:左栏 + 右内容(首页、案例库页共用) ─────────────────────────── */
+/* 首页的骨架 —— 照 iconbase 的做法:左侧分类导航,右侧搜索驱动的 gallery,
+   点开一项从右边滑出一个面板看细节。 */
+
+.shell { display: grid; grid-template-columns: var(--side-w, 244px) minmax(0, 1fr); }
+body.side-off .shell { grid-template-columns: 0 minmax(0, 1fr); }
+
+.side {
+  position: sticky; top: 60px; align-self: start;
+  height: calc(100vh - 60px); overflow-y: auto;
+  padding: 20px 12px 40px 20px;
+  border-right: 1px solid var(--line);
+  transition: padding .18s ease, opacity .18s ease;
+}
+body.side-off .side { padding: 0; border-right: 0; opacity: 0; pointer-events: none; }
+
+.side-head { font-size: 11px; color: var(--faint); letter-spacing: .1em; padding: 0 8px 10px; }
+.side-list { display: flex; flex-direction: column; gap: 1px; }
+
+.side-group {
+  display: flex; align-items: center; gap: 6px;
+  width: 100%; text-align: left; font: inherit; font-size: 13px;
+  background: none; border: 0; color: var(--ink);
+  padding: 7px 8px; border-radius: 7px; cursor: pointer;
+}
+.side-group:hover { background: var(--panel-2); }
+.side-caret { font-size: 9px; color: var(--faint); transition: transform .16s ease; }
+.side-group[aria-expanded=false] .side-caret { transform: rotate(-90deg); }
+.side-items { display: flex; flex-direction: column; gap: 1px; margin: 2px 0 6px; }
+.side-items.closed { display: none; }
+
+.side-item {
+  display: flex; align-items: center; gap: 8px;
+  width: 100%; text-align: left; font: inherit; font-size: 13px;
+  background: none; border: 0; color: var(--muted);
+  padding: 6px 8px 6px 22px; border-radius: 7px; cursor: pointer;
+  transition: background-color .12s ease, color .12s ease;
+}
+.side-item:hover { background: var(--panel-2); color: var(--ink); }
+.side-item.on { background: var(--accent-soft); color: var(--accent); }
+.side-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.side-count { color: var(--faint); font-size: 11.5px; font-variant-numeric: tabular-nums; margin-left: auto; }
+.side-item.on .side-count { color: var(--accent); opacity: .8; }
+
+/* ── 搜索 ─────────────────────────────────────────────────────────────── */
+.search { position: relative; }
+.search-box {
+  position: relative; display: flex; align-items: center;
+  max-width: 900px; margin: 0 auto;
+}
+.search-box input {
+  width: 100%; height: 64px; font-size: 19px;
+  border-radius: 22px; border: 1px solid var(--line);
+  background: var(--panel); color: var(--ink);
+  padding: 0 130px 0 56px;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.search-box input::placeholder { color: var(--faint); }
+.search-box input:focus {
+  outline: none; border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.search-box input::-webkit-search-cancel-button { display: none; }
+.search-icon { position: absolute; left: 22px; width: 20px; height: 20px; color: var(--faint); pointer-events: none; }
+.search-count {
+  position: absolute; right: 22px;
+  font-size: 13px; color: var(--faint); font-variant-numeric: tabular-nums;
+}
+.search-clear {
+  position: absolute; right: 62px;
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 0; background: var(--panel-2); color: var(--muted);
+  font-size: 16px; line-height: 1; cursor: pointer;
+}
+.search-clear:hover { color: var(--ink); }
+
+/* ── gallery ───────────────────────────────────────────────────────────── */
+.gallery-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 18px; margin-top: 26px; align-items: start;
+}
+
+
+/* ── 右侧面板 ─────────────────────────────────────────────────────────── */
+.scrim {
+  position: fixed; inset: 0; z-index: 45;
+  background: rgba(0,0,0,.55); opacity: 0;
+  transition: opacity .2s ease;
+}
+.scrim.on { opacity: 1; }
+
+.panel {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 50;
+  width: min(760px, 96vw);
+  background: var(--bg); border-left: 1px solid var(--line);
+  transform: translateX(100%);
+  transition: transform .24s cubic-bezier(.2,.7,.3,1);
+  display: flex; flex-direction: column;
+  box-shadow: -18px 0 44px rgba(0,0,0,.4);
+}
+.panel.on { transform: none; }
+.panel-head {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 18px 20px 12px; border-bottom: 1px solid var(--line);
+}
+.panel-head-text { flex: 1; min-width: 0; }
+.panel-title { font-size: 17px; font-weight: 600; margin: 0 0 4px; }
+.panel-sub { font-size: 13px; color: var(--muted); margin: 0; }
+.panel-close {
+  border: 0; background: var(--panel-2); color: var(--muted);
+  width: 30px; height: 30px; border-radius: 8px; font-size: 17px; cursor: pointer; flex: none;
+}
+.panel-close:hover { color: var(--ink); }
+.panel-body { flex: 1; overflow-y: auto; padding: 16px 20px 32px; }
+.panel-fig {
+  border: 1px solid var(--line); border-radius: 10px;
+  background: var(--panel-2); padding: 14px; margin-bottom: 16px;
+  max-height: 520px; overflow: auto; text-align: left;
+}
+/* 原尺寸显示,横向滚动 —— 缩到框里就成一条了 */
+.panel-fig svg { max-width: none; height: auto; display: block; }
+.panel-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+.panel-src { max-height: 340px; overflow: auto; }   /* 限高就得能滚 —— 不然文字溢出,盖住下面的块 */
+
+@media (max-width: 900px) {
+  .shell { grid-template-columns: 1fr; }
+  .side { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  body.side-off .side { display: none; }
+  .search-box input { height: 52px; font-size: 16px; padding: 0 96px 0 46px; border-radius: 18px; }
+  .search-icon { left: 17px; width: 17px; height: 17px; }
+  .gallery-grid { grid-template-columns: 1fr; }
+}
+
+.empty-note { color: var(--muted); text-align: center; padding: 48px 0; }
+
+.src-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11px;color:var(--faint);letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px}
+.panel-kind{margin-left:auto;font-size:11px;color:var(--faint);font-family:var(--mono)}
+
+.panel-related{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+.rel-block{margin-bottom:16px}
+.rel-head{font-size:11px;color:var(--faint);letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px}
+.rel-angles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.rel-angle{margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
+.rel-angle-label{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.rel-angle-img{border:1px solid var(--line);border-radius:9px;background:var(--panel-2);padding:8px;height:170px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.rel-angle-img img{max-width:100%;max-height:100%;object-fit:contain}
+.rel-angle figcaption{font-size:11.5px;color:var(--faint);line-height:1.4}
+.rel-engine{font-size:10px;font-family:var(--mono);color:var(--faint);border:1px solid var(--line);border-radius:5px;padding:0 5px}
+.rel-engine.draw{color:var(--draw);border-color:var(--draw)}
+.rel-engine.echarts{color:var(--accent);border-color:var(--accent)}
+.rel-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.rel-card{display:flex;flex-direction:column;gap:3px;text-align:left;font:inherit;color:var(--ink);
+  background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:8px 10px;cursor:pointer;
+  transition:border-color .13s ease,background-color .13s ease}
+.rel-card:hover{border-color:var(--accent);background:var(--accent-soft)}
+.rel-card-title{font-size:12.5px;line-height:1.35}
+.rel-card-kind{font-size:10.5px;color:var(--faint);font-family:var(--mono)}
+
+/* 只给读屏与爬虫看的标题 */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
 
 .gallery-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:34px 0 18px}
 .gallery-filters{display:flex;gap:8px}
@@ -263,8 +461,11 @@ hr.rule { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
 .kind-purpose{font-size:15.5px;color:var(--ink);margin:0 0 12px;max-width:70ch}
 .kind-kw{margin:0 0 4px}
 .kind-kw code{font-family:var(--mono);font-size:12px;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:1px 7px;margin-right:6px}
-.kind-snips{margin:20px 0 6px}
-.kind-snips h2{font-size:12px;color:var(--faint);font-weight:600;letter-spacing:.05em;text-transform:uppercase;margin:0 0 12px}
+.kind-snips{margin:18px 0 4px;border-top:1px solid var(--line);padding-top:12px}
+.kind-snips summary{font-size:12px;color:var(--faint);font-weight:600;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;list-style:none}
+.kind-snips summary::-webkit-details-marker{display:none}
+.kind-snips summary::before{content:'▸ ';color:var(--faint)}
+.kind-snips[open] summary::before{content:'▾ '}
 .kind-snip{margin-bottom:14px}
 .kind-snip-label{font-size:12px;color:var(--muted);margin-bottom:6px}
 .kind-draw{font-size:13px;color:var(--muted);margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line)}
@@ -418,34 +619,251 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
 </div>
 </header>
 </div>
-  <main class="wrap gallery-page">
-    <div class="gallery-head">
-      <div>
-        <h1 class="sec">Distributed systems</h1>
-        <p class="sec-sub">What happens across services, including the failure modes.</p>
-      </div>
-      <div class="gallery-filters"></div>
-    </div>
-    
-    <nav class="gallery-nav">
-  <div class="nav-group">
-    <div class="nav-group-title">All</div>
-    <div class="nav-tags"><a class="tag" href="/gallery">All examples</a>
-    <a class="tag" href="/gallery/contrast">Deep cases</a></div>
-  </div>
-  <div class="nav-group"><div class="nav-group-title">Data &amp; comparison</div><div class="nav-tags"><a class="tag" href="/gallery/pie">Pie chart <span class="tag-n">5</span></a><a class="tag" href="/gallery/xychart">XY chart <span class="tag-n">5</span></a><a class="tag" href="/gallery/radar">Radar chart <span class="tag-n">3</span></a><a class="tag" href="/gallery/quadrantChart">Quadrant chart <span class="tag-n">3</span></a><a class="tag" href="/gallery/treemap">Treemap <span class="tag-n">2</span></a><a class="tag" href="/gallery/venn">Venn diagram <span class="tag-n">2</span></a><a class="tag" href="/gallery/ishikawa">Fishbone diagram <span class="tag-n">2</span></a></div></div><div class="nav-group"><div class="nav-group-title">Relation &amp; dependency</div><div class="nav-tags"><a class="tag" href="/gallery/er">ER diagram <span class="tag-n">5</span></a><a class="tag" href="/gallery/classDiagram">Class diagram <span class="tag-n">3</span></a><a class="tag" href="/gallery/requirement">Requirement diagram <span class="tag-n">3</span></a><a class="tag" href="/gallery/sankey">Sankey diagram <span class="tag-n">3</span></a><a class="tag" href="/gallery/gitGraph">Git graph <span class="tag-n">3</span></a><a class="tag" href="/gallery/info">Info diagram <span class="tag-n">1</span></a><a class="tag" href="/gallery/treeView">Tree view <span class="tag-n">2</span></a><a class="tag" href="/gallery/railroad">Railroad diagram <span class="tag-n">1</span></a><a class="tag" href="/gallery/railroadEbnf">Railroad diagram (EBNF) <span class="tag-n">2</span></a><a class="tag" href="/gallery/railroadAbnf">Railroad diagram (ABNF) <span class="tag-n">2</span></a><a class="tag" href="/gallery/railroadPeg">Railroad diagram (PEG) <span class="tag-n">2</span></a></div></div><div class="nav-group"><div class="nav-group-title">Flow &amp; structure</div><div class="nav-tags"><a class="tag" href="/gallery/flowchart-v2">Flowchart <span class="tag-n">9</span></a><a class="tag" href="/gallery/flowchart-elk">Flowchart (ELK layout) <span class="tag-n">1</span></a><a class="tag" href="/gallery/sequence">Sequence diagram <span class="tag-n">9</span></a><a class="tag" href="/gallery/stateDiagram">State diagram <span class="tag-n">7</span></a><a class="tag" href="/gallery/c4">C4 diagram <span class="tag-n">5</span></a><a class="tag" href="/gallery/architecture">Architecture diagram (beta) <span class="tag-n">1</span></a><a class="tag" href="/gallery/block">Block diagram <span class="tag-n">3</span></a><a class="tag" href="/gallery/packet">Packet diagram <span class="tag-n">3</span></a><a class="tag" href="/gallery/usecase">Use case diagram <span class="tag-n">3</span></a><a class="tag" href="/gallery/swimlane">Swimlane diagram <span class="tag-n">3</span></a><a class="tag" href="/gallery/agentflow">Agent flow <span class="tag-n">1</span></a><a class="tag" href="/gallery/eventmodeling">Event modeling <span class="tag-n">1</span></a><a class="tag" href="/gallery/kanban">Kanban diagram <span class="tag-n">2</span></a></div></div><div class="nav-group"><div class="nav-group-title">Time &amp; rhythm</div><div class="nav-tags"><a class="tag" href="/gallery/gantt">Gantt chart <span class="tag-n">5</span></a><a class="tag" href="/gallery/timeline">Timeline <span class="tag-n">3</span></a><a class="tag" href="/gallery/journey">User journey <span class="tag-n">3</span></a></div></div><div class="nav-group"><div class="nav-group-title">Thinking &amp; framing</div><div class="nav-tags"><a class="tag" href="/gallery/mindmap">Mindmap <span class="tag-n">3</span></a><a class="tag" href="/gallery/wardley">Wardley map <span class="tag-n">2</span></a><a class="tag" href="/gallery/cynefin">Cynefin framework <span class="tag-n">2</span></a></div></div>
-  <div class="nav-group">
-    <div class="nav-group-title">By what you need</div>
-    <div class="nav-tags"><a class="tag" href="/gallery/scene/api-request-flow">How one request travels</a><a class="tag" href="/gallery/scene/auth-and-login">Authentication and sessions</a><a class="tag" href="/gallery/scene/order-lifecycle">Order lifecycle</a><a class="tag" href="/gallery/scene/database-schema">Database schema</a><a class="tag" href="/gallery/scene/system-architecture">System architecture</a><a class="tag" href="/gallery/scene/ci-cd">CI/CD and releases</a><a class="tag" href="/gallery/scene/incident-and-oncall">Incidents and on-call</a><a class="tag" href="/gallery/scene/root-cause">Root cause analysis</a><a class="tag" href="/gallery/scene/roadmap-and-planning">Roadmap and planning</a><a class="tag" href="/gallery/scene/process-and-approvals">Cross-team process</a><a class="tag" href="/gallery/scene/funnel-and-conversion">Funnel and conversion</a><a class="tag" href="/gallery/scene/user-experience">User experience</a><a class="tag" href="/gallery/scene/metrics-and-trends">Metrics and trends</a><a class="tag" href="/gallery/scene/breakdown-and-share">Breakdown and share</a><a class="tag" href="/gallery/scene/prioritisation">Prioritisation and trade-offs</a><a class="tag" href="/gallery/scene/profiles-and-scoring">Profiles and scoring</a><a class="tag" href="/gallery/scene/protocol-and-formats">Protocols and wire formats</a><a class="tag" href="/gallery/scene/grammar-and-syntax">Language grammar</a><a class="tag" href="/gallery/scene/requirements-traceability">Requirements and traceability</a><a class="tag" href="/gallery/scene/product-scope">Product scope</a><a class="tag" href="/gallery/scene/code-and-structure">Code structure</a><a class="tag on" href="/gallery/scene/distributed-systems">Distributed systems</a><a class="tag" href="/gallery/scene/data-pipelines">Data pipelines and ETL</a><a class="tag" href="/gallery/scene/git-and-versioning">Git and branching</a><a class="tag" href="/gallery/scene/boards-and-workflow">Boards and workflow</a><a class="tag" href="/gallery/scene/strategy-and-decisions">Strategy and decisions</a><a class="tag" href="/gallery/scene/ai-and-agents">AI and agents</a><a class="tag" href="/gallery/scene/systems-and-hardware">Systems and hardware</a></div>
-  </div>
-</nav>
-    <div class="gallery-grid" id="gallery"><article class="ex" id="seq-queue-async">
+  <div class="shell">
+    <aside class="side" id="side">
+      <div class="side-head">Categories</div>
+      <nav id="filters" class="side-list"><button type="button" class="side-item on" data-diagram="">
+    <span class="side-label">All</span>
+    <span class="side-count">115</span>
+  </button>
+<button type="button" class="side-group" aria-expanded="true">
+  <span class="side-caret">▾</span>
+  <span class="side-label">Data &amp; comparison</span>
+</button>
+<div class="side-items"><button type="button" class="side-item" data-diagram="pie">
+      <span class="side-label">Pie chart</span>
+      <span class="side-count">5</span>
+    </button><button type="button" class="side-item" data-diagram="xychart">
+      <span class="side-label">XY chart</span>
+      <span class="side-count">5</span>
+    </button><button type="button" class="side-item" data-diagram="radar">
+      <span class="side-label">Radar chart</span>
+      <span class="side-count">3</span>
+    </button><button type="button" class="side-item" data-diagram="quadrantChart">
+      <span class="side-label">Quadrant chart</span>
+      <span class="side-count">3</span>
+    </button><button type="button" class="side-item" data-diagram="treemap">
+      <span class="side-label">Treemap</span>
+      <span class="side-count">2</span>
+    </button><button type="button" class="side-item" data-diagram="venn">
+      <span class="side-label">Venn diagram</span>
+      <span class="side-count">2</span>
+    </button><button type="button" class="side-item" data-diagram="ishikawa">
+      <span class="side-label">Fishbone diagram</span>
+      <span class="side-count">2</span>
+    </button></div><button type="button" class="side-group" aria-expanded="false">
+  <span class="side-caret">▾</span>
+  <span class="side-label">Relation &amp; dependency</span>
+</button>
+<div class="side-items closed"><button type="button" class="side-item" data-diagram="er">
+      <span class="side-label">ER diagram</span>
+      <span class="side-count">5</span>
+    </button><button type="button" class="side-item" data-diagram="classDiagram">
+      <span class="side-label">Class diagram</span>
+      <span class="side-count">3</span>
+    </button><button type="button" class="side-item" data-diagram="requirement">
+      <span class="side-label">Requirement diagram</span>
+      <span class="side-count">3</span>
+    </button><button type="button" class="side-item" data-diagram="sankey">
+      <span class="side-label">Sankey diagram</span>
+      <span class="side-count">3</span>
+    </button><button type="button" class="side-item" data-diagram="gitGraph">
+      <span class="side-label">Git graph</span>
+      <span class="side-count">3</span>
+    </button><button type="button" class="side-item" data-diagram="info">
+      <span class="side-label">Info diagram</span>
+      <span class="side-count">1</span>
+    </button><button type="button" class="side-item" data-diagram="treeView">
+      <span class="side-label">Tree view</span>
+      <span class="side-count">2</span>
+    </button><button type="button" class="side-item" data-diagram="railroad">
+      <span class="side-label">Railroad diagram</span>
+      <span class="side-count">1</span>
+    </button><button type="button" class="side-item" data-diagram="railroadEbnf">
+      <span class="side-label">Railroad diagram (EBNF)</span>
+      <span class="side-count">2</span>
+    </button><button type="button" class="side-item" data-diagram="railroadAbnf">
+      <span class="side-label">Railroad diagram (ABNF)</span>
+      <span class="side-count">2</span>
+    </button><button type="button" class="side-item" data-diagram="railroadPeg">
+      <span class="side-label">Railroad diagram (PEG)</span>
+      <span class="side-count">2</span>
+    </button></div><button type="button" class="side-group" aria-expanded="false">
+  <span class="side-caret">▾</span>
+  <span class="side-label">Flow &amp; structure</span>
+</button>
+<div class="side-items closed"><button type="button" class="side-item" data-diagram="flowchart-v2">
+      <span class="side-label">Flowchart</span>
+      <span class="side-count">9</span>
+    </button><button type="button" class="side-item" data-diagram="flowchart-elk">
+      <span class="side-label">Flowchart (ELK layout)</span>
+      <span class="side-count">1</span>
+    </button><button type="button" class="side-item" data-diagram="sequence">
+      <span class="side-label">Sequence diagram</span>
+      <span class="side-count">9</span>
+    </button><button type="button" class="side-item" data-diagram="stateDiagram">
+      <span class="side-label">State diagram</span>
+      <span class="side-count">7</span>
+    </button><button type="button" class="side-item" data-diagram="c4">
+      <span class="side-label">C4 diagram</span>
+      <span class="side-count">5</span>
+    </button><button type="button" class="side-item" data-diagram="architecture">
+      <span class="side-label">Architecture diagram (beta)</span>
+      <span class="side-count">1</span>
+    </button><button type="button" class="side-item" data-diagram="block">
+      <span class="side-label">Block diagram</span>
+      <span class="side-count">3</span>
+    </button><button type="button" class="side-item" data-diagram="packet">
+      <span class="side-label">Packet diagram</span>
+      <span class="side-count">3</span>
+    </button><button type="button" class="side-item" data-diagram="usecase">
+      <span class="side-label">Use case diagram</span>
+      <span class="side-count">3</span>
+    </button><button type="button" class="side-item" data-diagram="swimlane">
+      <span class="side-label">Swimlane diagram</span>
+      <span class="side-count">3</span>
+    </button><button type="button" class="side-item" data-diagram="agentflow">
+      <span class="side-label">Agent flow</span>
+      <span class="side-count">1</span>
+    </button><button type="button" class="side-item" data-diagram="eventmodeling">
+      <span class="side-label">Event modeling</span>
+      <span class="side-count">1</span>
+    </button><button type="button" class="side-item" data-diagram="kanban">
+      <span class="side-label">Kanban diagram</span>
+      <span class="side-count">2</span>
+    </button></div><button type="button" class="side-group" aria-expanded="false">
+  <span class="side-caret">▾</span>
+  <span class="side-label">Time &amp; rhythm</span>
+</button>
+<div class="side-items closed"><button type="button" class="side-item" data-diagram="gantt">
+      <span class="side-label">Gantt chart</span>
+      <span class="side-count">5</span>
+    </button><button type="button" class="side-item" data-diagram="timeline">
+      <span class="side-label">Timeline</span>
+      <span class="side-count">3</span>
+    </button><button type="button" class="side-item" data-diagram="journey">
+      <span class="side-label">User journey</span>
+      <span class="side-count">3</span>
+    </button></div><button type="button" class="side-group" aria-expanded="false">
+  <span class="side-caret">▾</span>
+  <span class="side-label">Thinking &amp; framing</span>
+</button>
+<div class="side-items closed"><button type="button" class="side-item" data-diagram="mindmap">
+      <span class="side-label">Mindmap</span>
+      <span class="side-count">3</span>
+    </button><button type="button" class="side-item" data-diagram="wardley">
+      <span class="side-label">Wardley map</span>
+      <span class="side-count">2</span>
+    </button><button type="button" class="side-item" data-diagram="cynefin">
+      <span class="side-label">Cynefin framework</span>
+      <span class="side-count">2</span>
+    </button></div>
+<button type="button" class="side-group" aria-expanded="false">
+  <span class="side-caret">▾</span>
+  <span class="side-label">By scenario</span>
+</button>
+<div class="side-items closed"><button type="button" class="side-item" data-scene="api-request-flow">
+      <span class="side-label">How one request travels</span>
+      <span class="side-count">4</span>
+    </button><button type="button" class="side-item" data-scene="auth-and-login">
+      <span class="side-label">Authentication and sessions</span>
+      <span class="side-count">5</span>
+    </button><button type="button" class="side-item" data-scene="order-lifecycle">
+      <span class="side-label">Order lifecycle</span>
+      <span class="side-count">2</span>
+    </button><button type="button" class="side-item" data-scene="database-schema">
+      <span class="side-label">Database schema</span>
+      <span class="side-count">5</span>
+    </button><button type="button" class="side-item" data-scene="system-architecture">
+      <span class="side-label">System architecture</span>
+      <span class="side-count">6</span>
+    </button><button type="button" class="side-item" data-scene="ci-cd">
+      <span class="side-label">CI/CD and releases</span>
+      <span class="side-count">4</span>
+    </button><button type="button" class="side-item" data-scene="incident-and-oncall">
+      <span class="side-label">Incidents and on-call</span>
+      <span class="side-count">5</span>
+    </button><button type="button" class="side-item" data-scene="root-cause">
+      <span class="side-label">Root cause analysis</span>
+      <span class="side-count">2</span>
+    </button><button type="button" class="side-item" data-scene="roadmap-and-planning">
+      <span class="side-label">Roadmap and planning</span>
+      <span class="side-count">4</span>
+    </button><button type="button" class="side-item" data-scene="process-and-approvals">
+      <span class="side-label">Cross-team process</span>
+      <span class="side-count">3</span>
+    </button><button type="button" class="side-item" data-scene="funnel-and-conversion">
+      <span class="side-label">Funnel and conversion</span>
+      <span class="side-count">3</span>
+    </button><button type="button" class="side-item" data-scene="user-experience">
+      <span class="side-label">User experience</span>
+      <span class="side-count">4</span>
+    </button><button type="button" class="side-item" data-scene="metrics-and-trends">
+      <span class="side-label">Metrics and trends</span>
+      <span class="side-count">5</span>
+    </button><button type="button" class="side-item" data-scene="breakdown-and-share">
+      <span class="side-label">Breakdown and share</span>
+      <span class="side-count">4</span>
+    </button><button type="button" class="side-item" data-scene="prioritisation">
+      <span class="side-label">Prioritisation and trade-offs</span>
+      <span class="side-count">3</span>
+    </button><button type="button" class="side-item" data-scene="profiles-and-scoring">
+      <span class="side-label">Profiles and scoring</span>
+      <span class="side-count">3</span>
+    </button><button type="button" class="side-item" data-scene="protocol-and-formats">
+      <span class="side-label">Protocols and wire formats</span>
+      <span class="side-count">4</span>
+    </button><button type="button" class="side-item" data-scene="grammar-and-syntax">
+      <span class="side-label">Language grammar</span>
+      <span class="side-count">7</span>
+    </button><button type="button" class="side-item" data-scene="requirements-traceability">
+      <span class="side-label">Requirements and traceability</span>
+      <span class="side-count">4</span>
+    </button><button type="button" class="side-item" data-scene="product-scope">
+      <span class="side-label">Product scope</span>
+      <span class="side-count">4</span>
+    </button><button type="button" class="side-item" data-scene="code-and-structure">
+      <span class="side-label">Code structure</span>
+      <span class="side-count">5</span>
+    </button><button type="button" class="side-item" data-scene="distributed-systems">
+      <span class="side-label">Distributed systems</span>
+      <span class="side-count">5</span>
+    </button><button type="button" class="side-item" data-scene="data-pipelines">
+      <span class="side-label">Data pipelines and ETL</span>
+      <span class="side-count">4</span>
+    </button><button type="button" class="side-item" data-scene="git-and-versioning">
+      <span class="side-label">Git and branching</span>
+      <span class="side-count">3</span>
+    </button><button type="button" class="side-item" data-scene="boards-and-workflow">
+      <span class="side-label">Boards and workflow</span>
+      <span class="side-count">3</span>
+    </button><button type="button" class="side-item" data-scene="strategy-and-decisions">
+      <span class="side-label">Strategy and decisions</span>
+      <span class="side-count">5</span>
+    </button><button type="button" class="side-item" data-scene="ai-and-agents">
+      <span class="side-label">AI and agents</span>
+      <span class="side-count">2</span>
+    </button><button type="button" class="side-item" data-scene="systems-and-hardware">
+      <span class="side-label">Systems and hardware</span>
+      <span class="side-count">3</span>
+    </button></div></nav>
+    </aside>
+    <main id="main">
+      <div class="content">
+        <div class="gallery-head">
+          <div>
+            <h1 class="sec">Distributed systems</h1>
+            <p class="sec-sub">What happens across services, including the failure modes.</p>
+          </div>
+        </div>
+        
+        <div class="gallery-grid" id="gallery"><article class="ex" id="seq-queue-async">
   <div class="ex-head">
     <h3 class="ex-title">Queue-based async processing</h3>
     <span class="ex-kind">Sequence diagram</span>
   </div>
   <p class="ex-intent">What the producer does not wait for, and what happens when the consumer fails.</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">sequenceDiagram
@@ -477,7 +895,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">Sequence diagram</span>
   </div>
   <p class="ex-intent">Three services, one business operation, and the undo path when the last step fails.</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">sequenceDiagram
@@ -508,7 +926,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">Sequence diagram</span>
   </div>
   <p class="ex-intent">Two writers, one row, and what the second one has to wait for. The clearest way to explain a deadlock.</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">sequenceDiagram
@@ -540,7 +958,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">Flowchart</span>
   </div>
   <p class="ex-intent">The pattern behind every flaky integration — and the part where a naive retry makes things worse.</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">flowchart LR
@@ -565,7 +983,7 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <span class="ex-kind">Sequence diagram</span>
   </div>
   <p class="ex-intent">The same event arriving three times, and how to not charge three times.</p>
-  <div class="ex-diagram"></div>
+  <div class="ex-fig"><div class="ex-diagram"><span class="fig-loading">…</span></div></div>
   <details class="ex-details" open>
     <summary>Source</summary>
     <pre class="code ex-src">sequenceDiagram
@@ -592,8 +1010,10 @@ window.__SKINS = [{"family":"neon","label":{"en":"Neon glow","zh":"霓虹荧光"
     <a class="tag draw" href="https://x-cmd.com/draw/mermaid?m=sequenceDiagram%0A%20%20participant%20Pay%20as%20Payment%20provider%0A%20%20participant%20API%20as%20Our%20API%0A%20%20participant%20DB%20as%20Database%0A%0A%20%20Pay-%3E%3EAPI%3A%20POST%20%2Fwebhook%20(event%2042)%0A%20%20API-%3E%3EDB%3A%20INSERT%20processed_events%20(42)%0A%20%20alt%20already%20processed%0A%20%20%20%20DB--%3E%3EAPI%3A%20duplicate%20key%0A%20%20%20%20API--%3E%3EPay%3A%20200%20(ignored)%0A%20%20else%20first%20time%0A%20%20%20%20DB--%3E%3EAPI%3A%20inserted%0A%20%20%20%20API--%3E%3EPay%3A%20200%20(handled)%0A%20%20end%0A%20%20Pay-%3E%3EAPI%3A%20POST%20%2Fwebhook%20(event%2042%2C%20retry)%0A%20%20API-%3E%3EDB%3A%20INSERT%20processed_events%20(42)%0A%20%20DB--%3E%3EAPI%3A%20duplicate%20key%0A%20%20API--%3E%3EPay%3A%20200%20(ignored)" target="_blank" rel="noopener">draw version</a>
   </div>
 </article></div>
-    <p class="empty-note" id="empty-note" hidden>No example here yet.</p>
-  </main>
+        <p class="empty-note" id="empty-note" hidden>No example here yet.</p>
+      </div>
+    </main>
+  </div>
   <div class="wrap"><footer class="site-footer"><div class="inner">
 <div class="brand"><span class="product">Mermaid Cookbook</span></div>
 <nav aria-label="Links">
